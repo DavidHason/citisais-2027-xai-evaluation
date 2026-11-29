@@ -1,0 +1,253 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{balance}
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{Accuracy Is Not Explanation Quality: Multi-Dimensional Quantitative Evaluation of SHAP and Partial Dependence on Glass-Box and Black-Box Regressors}
+
+\author{
+\IEEEauthorblockN{[Student Author]}
+\IEEEauthorblockA{\textit{Australian Institute of Higher Education}\\Sydney, Australia\\{[student.email@aih.nsw.edu.au]}}
+\and
+\IEEEauthorblockN{Dr David Hason Rudd}
+\IEEEauthorblockA{\textit{Australian Institute of Higher Education}\\Sydney, Australia\\{[d.hasonrudd@aih.nsw.edu.au]}}
+\and
+\IEEEauthorblockN{[Co-Author TBC]}
+\IEEEauthorblockA{\textit{Australian Institute of Higher Education}\\Sydney, Australia\\{[coauthor.tbc@aih.nsw.edu.au]}}
+}
+
+\maketitle
+
+\begin{abstract}
+Business information systems increasingly pair machine learning regression predictions with post-hoc explanations, yet predictive accuracy does not guarantee faithful, stable, or efficient interpretability. This paper presents a reproducible five-dimensional quantitative evaluation of SHapley Additive exPlanations (SHAP) and Partial Dependence Plots (PDP), supplemented by Individual Conditional Expectation (ICE) curves, across black-box Extreme Gradient Boosting (XGBoost) and glass-box Explainable Boosting Machine (EBM) regressors on the California Housing benchmark (N = 20,640). Beyond reproducing the primary split (XGBoost test $R^2$ = 0.8482, RMSE = 0.4459; EBM $R^2$ = 0.8081, RMSE = 0.5014), we audit permutation-SHAP estimator noise and execute ten full refits using exact interventional SHAP (TreeSHAP for XGBoost; closed-form Shapley values for EBM). Antithetic permutation SHAP is mathematically exact for pairwise-additive EBM (zero noise) yet injects substantial Monte Carlo noise into depth-5 XGBoost (noise max-sensitivity 0.2119 at 33 evaluations). Eliminating estimator noise narrows---but preserves---the architectural gap across all 10/10 refits: EBM remains 23.2\% less input-sensitive (paired difference -0.051), more rank-stable (Spearman $\rho$ 0.968 vs. 0.950), and lower in PDP curve deviation, whereas XGBoost is sparser ($k_{0.90}$ = 4.07 vs. 4.35) and top-1 retention shows no reliable difference. Negative univariate spatial PDP coefficients for Latitude (-0.55 XGBoost; -0.44 EBM) turn positive under joint $\{\mathrm{Latitude}, \mathrm{Longitude}\}$ PDP (0.54; 0.47), diagnosing off-manifold extrapolation. Exact estimators cut latency drastically, informing stakeholder-aligned AI governance.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Explainable artificial intelligence (XAI), SHAP, partial dependence plots (PDP), XGBoost, explainable boosting machine (EBM), estimator noise, regression interpretability, model governance, trustworthy AI.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Machine learning (ML) regression models increasingly guide automated valuation, credit pricing, and risk analytics within business information systems (BIS)~\cite{ballegeer2025evaluating}. High-capacity ensembles such as Extreme Gradient Boosting (XGBoost)~\cite{chen2016xgboost} capture nonlinearities and high-order interactions accurately, yet obscure decision logic from analysts and auditors. Conversely, glass-box Explainable Boosting Machines (EBM)~\cite{lou2013accurate,nori2019interpretml} restrict structure to main effects and selected pairwise interactions, trading modest predictive error for intrinsic transparency. Because developers, auditors, regulators, and affected individuals demand different guarantees from model explanations~\cite{langer2021what}, predictive accuracy alone cannot certify operational trustworthiness~\cite{nauta2023anecdotal,seth2025bridging}.
+
+Two post-hoc explainability paradigms dominate tabular BIS deployments: SHapley Additive exPlanations (SHAP)~\cite{lundberg2017unified}, which attribute individual predictions to additive feature contributions, and Partial Dependence Plots (PDP)~\cite{friedman2001greedy}, supplemented by Individual Conditional Expectation (ICE) curves~\cite{goldstein2015peeking}, which summarise global marginal responses. However, visually persuasive plots can conceal unfaithful reconstructions, sensitivity to input noise, or off-manifold extrapolation~\cite{yeh2019infidelity,apley2020visualizing,xin2025pitfalls}. Worse still, model comparisons using model-agnostic SHAP estimators can confound true architectural behaviour with Monte Carlo estimator variance~\cite{chen2023algorithms}.
+
+We ask: how do SHAP and PDP+ICE explanations of an optimised glass-box regressor (EBM) and a black-box regressor (XGBoost) differ across faithfulness, stability, sensitivity, sparsity, and computational efficiency on the same tabular data---once estimator noise is measured and removed? We compare architectures within each paradigm without forcing non-equivalent local and global scores onto one scale. Our four contributions are:
+
+\noindent\textit{1) Provenance-Tagged Five-Dimensional Framework:} We unify local SHAP and global PDP+ICE metrics across five dimensions, explicitly tagging each metric as reused, adapted, or study-specific (Section III).
+
+\noindent\textit{2) Estimator-Noise Audit and Ten-Refit Exact-SHAP Evaluation:} We prove that antithetic permutation SHAP is exact for pairwise-additive EBM yet noisy for depth-5 XGBoost, quantify this confound, and verify true architectural contrasts across ten full refits using exact interventional TreeSHAP and closed-form EBM SHAP with paired 95\% confidence intervals.
+
+\noindent\textit{3) Quantitative Resolution of Spatial PDP Extrapolation:} Combining univariate, joint bivariate $\{\mathrm{Latitude}, \mathrm{Longitude}\}$, and conditional PDP explainability coefficients with an exact EBM term decomposition explains why dominant spatial predictors yield negative single-feature scores.
+
+\noindent\textit{4) Exact-Estimator Efficiency Scaling and BIS Governance:} Benchmarking exact estimators overturns model-agnostic runtime bottlenecks and anchors stakeholder-tagged governance recommendations (Section VI).
+
+\section{Related Work}
+Explainers, Value Functions, and Estimators: Friedman~\cite{friedman2001greedy} introduced PDP to visualise average marginal effects, while Goldstein et al.~\cite{goldstein2015peeking} added ICE curves to expose observation-level heterogeneity masked by averaging. Under predictor correlation, marginal PDP evaluates sparse off-manifold regions~\cite{apley2020visualizing,hooker2021unrestricted}, motivating Accumulated Local Effects (ALE)~\cite{apley2020visualizing} and joint or conditional diagnostics. Greenwell and Boehmke~\cite{greenwell2020variable} formalised PDP curve standard deviation as global feature importance. Locally, Lundberg and Lee~\cite{lundberg2017unified} unified additive attributions under SHAP; conditional variants address feature dependence~\cite{aas2021explaining}, while interventional SHAP explains what the fitted model computes. Crucially, Chen et al.~\cite{chen2023algorithms} showed that Shapley estimates vary substantially by estimator algorithm, motivating exact tree algorithms such as TreeSHAP~\cite{lundberg2020local}. In parallel, GA$^2$M / EBM glass-box models~\cite{lou2013accurate,nori2019interpretml} narrow the accuracy gap to gradient-boosted trees like XGBoost~\cite{chen2016xgboost}.
+
+Multi-Dimensional Quantitative XAI Evaluation: Systematic reviews urge objective multi-metric auditing over anecdotal visual inspection~\cite{nauta2023anecdotal,agarwal2022openxai}. For local faithfulness, Bl\"{u}cher et al.~\cite{blucher2024decoupling} combined Most Important First (MIF) and Least Important First (LIF) feature flipping into Symmetric Relevance Gain (SRG), showing that occlusion baselines strongly affect absolute scores. For PDP faithfulness, Szepannek and L\"{u}bke~\cite{szepannek2023howmuch} proposed the normalised explainability coefficient $\Upsilon_S$, while Xin et al.~\cite{xin2025pitfalls} demonstrated that extrapolation regions even permit adversarial PDP manipulation to conceal discrimination. Robustness and stability have been quantified via max-sensitivity~\cite{yeh2019infidelity} and Spearman rank correlation under Gaussian perturbations~\cite{ghorbani2019interpretation,airani2025stability,ballegeer2025evaluating}, whereas compactness has been tracked via cumulative SHAP sparsity~\cite{hussien2026ecoimpact}. Finally, stakeholder and compliance analyses stress that unstandardised metrics fail regulatory scrutiny~\cite{langer2021what,seth2025bridging}. We integrate all five dimensions into one controlled regression benchmark while separating estimator variance from model differences.
+
+\section{Methodology}
+Fig. 1 outlines the reproducible experimental pipeline, and Table I maps each evaluation dimension to its operational SHAP and PDP metrics with provenance tags (reused, adapted, or study-specific). Let $\hat{f}$ be a trained regressor, $x_i$ $\in$ $\mathbb{R}^p$ an observation with p = 8 predictors, $\phi_j$($x_i$) the SHAP attribution of predictor j, and $\widehat{\mathrm{PD}}_S$(z) the partial dependence function for feature subset S.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig1_pipeline.png}
+\caption{Reproducible five-dimensional evaluation pipeline comparing black-box XGBoost and glass-box EBM across exact SHAP, permutation-SHAP noise auditing, and univariate/joint/conditional PDP+ICE over ten full refits.}
+\label{fig:fig1_pipeline}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Five-Dimensional XAI Evaluation Framework}
+\label{tab:framework}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright}p{1.15cm}>{\raggedright}p{2.95cm}>{\raggedright}p{3.05cm}>{\centering\arraybackslash}p{0.85cm}@{}}
+\toprule
+\textbf{Dim.} & \textbf{SHAP (Local)} & \textbf{PDP (Global)} & \textbf{Basis} \\
+\midrule
+\textbf{Faithfulness} & MIF/LIF/Rand flipping SRG $\Delta$ (med \& mean) [Adapted] & Coeff. $\Upsilon_S$ (Eq. 1): 1D, joint $\{\mathrm{Lat.},\mathrm{Lon.}\}$, cond. + ICE [Adapted] & \cite{blucher2024decoupling,szepannek2023howmuch,goldstein2015peeking} \\
+\textbf{Stability} & Spearman $\rho$ (Eq. 2) \& top-1 retention [Reused] & Global $\rho$ of PDP SD, top-1 ret. \& $|\Delta I_j|$ [Adapted] & \cite{ghorbani2019interpretation,airani2025stability,greenwell2020variable} \\
+\textbf{Sensitivity} & Sampled $\mathrm{SENS}_{\max}$ (Eq. 3) + max $|\Delta\hat{f}|$ [Adapted] & Mean curve deviation $|\Delta\mathrm{PD}|$ (30-pt grid) [Study-specific] & \cite{yeh2019infidelity} \\
+\textbf{Sparsity} & Mean $k_\tau$ (Eq. 4) at 70/80/90/95\% |SHAP| [Adapted] & Global $k_\tau$ at 70/80/90/95\% PDP SD [Adapted] & \cite{hussien2026ecoimpact} \\
+\textbf{Efficiency} & Median time (n=50--200): Perm, TreeSHAP, ExactCF [Reused] & Median time (n=50--200) across 8 features [Reused] & \cite{friedman2001greedy,lundberg2017unified,lundberg2020local} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Faithfulness}
+SHAP faithfulness adapts feature flipping and SRG~\cite{blucher2024decoupling} to continuous regression. For each test instance $x_i$, predictors are ordered by descending |$\phi_j$($x_i$)| (MIF), ascending |$\phi_j$($x_i$)| (LIF), and 20 random permutations, then progressively replaced (k = 0, ..., p) with training-set median or mean baselines to probe occlusion sensitivity. Integrating mean absolute prediction shift D(k/p) = mean |$\hat{f}(x_i^{(k)})$ $-$ $\hat{f}(x_i)$| over k/p $\in$ [0, 1] via the trapezoidal rule yields $\mathrm{AUC}_{\mathrm{MIF}}$, $\mathrm{AUC}_{\mathrm{LIF}}$, and $\mathrm{AUC}_{\mathrm{Rand}}$; larger SRG $\Delta$ = $\mathrm{AUC}_{\mathrm{MIF}}$ $-$ $\mathrm{AUC}_{\mathrm{LIF}}$ reflects stronger local ranking separation.
+
+PDP faithfulness employs Szepannek and L\"{u}bke's explainability coefficient~\cite{szepannek2023howmuch}, comparing expected squared differences (ESD) between model predictions $\hat{f}(x_i)$ and reconstructions $\widehat{\mathrm{PD}}_S(x_{i,S})$ against the constant-mean baseline $\mathrm{PD}_\emptyset = \bar{\hat{f}}$:
+
+\begin{equation}\Upsilon_S = 1 - \frac{\mathrm{ESD}(\mathrm{PD}_S)}{\mathrm{ESD}(\mathrm{PD}_\emptyset)}\end{equation}
+
+Under predictor independence, $\mathrm{PD}_S$ equals the conditional expectation and 0 $\le$ $\Upsilon_S$ $\le$ 1 in population; $\Upsilon_S$ $<$ 0 therefore diagnoses off-manifold departure caused by feature dependence. We evaluate all single features, the spatial pair S = $\{\mathrm{Latitude}, \mathrm{Longitude}\}$, and a 20-quantile-bin conditional mean reference, supplemented by ICE curves~\cite{goldstein2015peeking}.
+
+\subsection{Stability and Sensitivity}
+Inputs are perturbed M = 20 times with zero-mean Gaussian noise scaled to 1\% of each predictor's training standard deviation ($\varepsilon_j \sim \mathcal{N}(0, (0.01\sigma_j)^2)$). SHAP ranking stability compares original ($R_j$) and perturbed ($S_j$) |$\phi_j$| ranks via Spearman's $\rho$~\cite{ghorbani2019interpretation,airani2025stability} (average ranks for ties):
+
+\begin{equation}\rho = 1 - \frac{6 \sum_{j=1}^{p} (R_j - S_j)^2}{p(p^2 - 1)}\end{equation}
+
+alongside top-1 feature retention. For PDP, global importance $I_j$ = SD($\widehat{\mathrm{PD}}_j$) is computed across a 30-point grid (divisor n $-$ 1)~\cite{greenwell2020variable}; background samples are perturbed M = 20 times to record global $\rho$, top-1 retention, and mean magnitude shift $|\Delta I_j|$. For robustness, we adapt max-sensitivity~\cite{yeh2019infidelity} to a sampled Gaussian estimate over the M = 20 perturbations $\delta_m$:
+
+\begin{equation}\widehat{\mathrm{SENS}}_{\max}(x) = \max_{m=1,\dots,M} \left\| \phi(x + \delta_m) - \phi(x) \right\|_2\end{equation}
+
+paired with mean $\max_m$ |$\hat{f}(x_i + \delta_m)$ $-$ $\hat{f}(x_i)$| to distinguish attribution fragility from legitimate prediction responsiveness. PDP sensitivity records mean absolute curve deviation $|\Delta\mathrm{PD}|$ averaged across all 8 predictors, 30 grid points, and 20 perturbations.
+
+\subsection{Sparsity, Efficiency, and Exact SHAP Estimators}
+Adapting threshold compactness~\cite{hussien2026ecoimpact}, sparsity $k_\tau$ counts the fewest ranked predictors capturing fraction $\tau$ $\in$ \{0.70, 0.80, 0.90, 0.95\} of normalised importance $w_{(j)}$ (instance-level |$\phi_j$|/$\sum_l$|$\phi_l$| averaged over n = 200 for SHAP; global $I_j$/$\sum_l$ $I_l$ for PDP):
+
+\begin{equation}k_\tau = \min \left\{ k \in \{1,\dots,p\} : \sum_{j=1}^{k} w_{(j)} \ge \tau \right\}\end{equation}
+
+All SHAP values target the interventional value function (100-row training background). Antithetic permutation SHAP~\cite{chen2023algorithms} traverses each sampled permutation forwards and backwards: for any term of order $\le$ 2, one antithetic pair yields the exact Shapley value. Permutation SHAP is therefore exact with zero estimator variance for EBM (main effects plus pairwise interactions)~\cite{lou2013accurate}, yet remains a Monte Carlo approximation for depth-5 XGBoost. To separate estimator noise from model architecture, we (i) measure permutation-SHAP noise across 20 unperturbed re-estimation seeds at low (max\_evals = 33) and high (max\_evals = 129) budgets, and (ii) compute exact interventional SHAP via TreeSHAP~\cite{lundberg2020local} for XGBoost and exact closed-form term Shapley values for EBM (each main effect centred on the background; each pairwise term split via the exact two-player Shapley formula), which matched permutation SHAP to 7.6e-15 (floating-point precision).
+
+\section{Experimental Setup}
+Experiments use the California Housing dataset~\cite{pace1997sparse,pedregosa2011scikit} (N = 20,640 census block groups; zero missing or duplicate rows) with eight predictors---MedInc (US\$10k), HouseAge, AveRooms, AveBedrms, Population, AveOccup, Latitude, Longitude---and target MedHouseVal (US\$100k; mean 2.069, median 1.797, right-censored at 5.00001). Each row represents a census block group rather than an individual property. Severe collinearity exists between Latitude and Longitude (r = $-$0.92) and AveRooms and AveBedrms (r = 0.85), while MedInc shows the strongest linear target correlation (r = 0.688).
+
+On the primary 80:20 split (s = 42; 16,512 train, 4,128 test), randomised cross-validation minimised RMSE: XGBoost searched 15 configurations $\times$ 5 folds (75 fits; n\_estimators $\in$ \{200, 400, 600\}, max\_depth $\in$ \{3, 5, 7\}, learning\_rate $\in$ \{0.03, 0.05, 0.10\}, subsample $\in$ \{0.8, 1.0\}, colsample\_bytree $\in$ \{0.8, 1.0\}); EBM searched 5 configurations $\times$ 3 folds (15 fits; max\_rounds = 150, interactions = 10, learning\_rate $\in$ \{0.01, 0.03, 0.05\}, max\_leaves $\in$ \{3, 5, 7\}, min\_samples\_leaf $\in$ \{2, 5, 10\}). Beyond the primary split (with 2,000-resample paired bootstrap 95\% CIs on exact SHAP), we execute ten full refits (s = 42, ..., 51) redrawing train--test splits, model seeds, backgrounds (100 SHAP, 200 PDP), 200-row evaluation samples, and 20 perturbations without re-tuning, reporting paired EBM $-$ XGBoost two-sided 95\% t-intervals (df = 9). PDP grids span 30 points between the 5th and 95th training percentiles, and $\Upsilon_S$ is evaluated over all 4,128 test rows. Clean median runtimes (5 repeats; n $\in$ \{50, 100, 200\}) were benchmarked under Python 3.12.16, XGBoost 3.4.1, and SHAP 0.54.1 using bit-exact Booster.inplace\_predict.
+
+\section{Results And Discussion}
+Hyperparameter optimisation improved both regressors on the primary split (s = 42): XGBoost RMSE fell 3.61\% from 0.4626 ($R^2$ = 0.8367) to 0.4459 (MAE = 0.2940, $R^2$ = 0.8482; 400 trees, depth 5, lr 0.10, subsample 1.0, colsample 0.8), while EBM RMSE fell 11.06\% from 0.5638 ($R^2$ = 0.7574, main effects only) to 0.5014 (MAE = 0.3359, $R^2$ = 0.8081; lr 0.05, 5 leaves, min\_samples\_leaf 2, 10 pairwise interactions). Across all ten refits, XGBoost retained lower error (mean $R^2$ 0.849 vs. 0.816; mean RMSE gap 0.0470, about US\$4,696). Table II audits the primary split across permutation and exact estimators; Table III summarises the ten exact-SHAP refits.
+
+\begin{table*}[t]
+\centering
+\caption{Primary Split ($s = 42$) Estimator Audit: Permutation SHAP, Measured Estimator Noise, Exact Interventional SHAP, and PDP}
+\label{tab:s42audit}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Permutation SHAP (P33 / P129)}} & \multicolumn{2}{c}{\textbf{Exact Interventional SHAP \& PDP}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Metric} & \textbf{XGBoost} & \textbf{EBM} & \textbf{XGBoost} & \textbf{EBM} \\
+\midrule
+Test RMSE / $R^2$ & 0.4459 / 0.8482 & 0.5014 / 0.8081 & 0.4459 / 0.8482 & 0.5014 / 0.8081 \\
+SHAP Noise $\mathrm{SENS}_{\max}$ (unpert.) & 0.2119 (P129: 0.0882) & 0.0000 (exact) & 0.0000 (exact) & 0.0000 (exact) \\
+SHAP Noise $\rho$ / Top-1 (\%) & 0.9356 / 93.4\% & 1.0000 / 100.0\% & 1.0000 / 100.0\% & 1.0000 / 100.0\% \\
+SHAP $\mathrm{SENS}_{\max}$ (1\% SD noise) & 0.3181 (P129: 0.2431) & 0.1588 & 0.2086 & 0.1588 \\
+SHAP Spearman $\rho$ / Top-1 (\%) & 0.9085 / 91.2\% & 0.9605 / 96.0\% & 0.9503 / 93.0\% & 0.9605 / 96.0\% \\
+SHAP SRG $\Delta$ (Med / Mean) & 0.558 / 0.749 & 0.588 / 0.594 & 0.585 / 0.647 & 0.588 / 0.594 \\
+SHAP Sparsity $k_{0.90}$ ($k_{0.95}$) & 4.11 (4.91) & 4.41 (5.43) & 4.13 (4.93) & 4.41 (5.43) \\
+PDP $\Upsilon$: MedInc / Lat. / $\{\mathrm{Lat.},\mathrm{Lon.}\}$ & --- & --- & 0.46 / -0.57 / 0.54 & 0.57 / -0.42 / 0.46 \\
+SHAP Time n=200 (s) [PDP] & 2.576 (P129: 12.13) & 0.627 & 3.630 (Path: 0.119)* [0.184] & 0.0053 [0.029] \\
+\bottomrule
+\multicolumn{5}{@{}p{0.97\textwidth}@{}}{\scriptsize\textit{Primary 80:20 split (s = 42; $n_{\mathrm{eval}}$ = 200, $n_{\mathrm{bg}}$ = 100 SHAP, 200 PDP). P33/P129: permutation SHAP at max\_evals = 33/129. Exact SHAP uses Interventional TreeSHAP for XGBoost and closed-form Shapley values for EBM (matching EBM PermSHAP to $< 10^{-14}$). *Path-dependent TreeSHAP timing shown in parentheses; clean 30-pt PDP times (n = 200) shown in brackets.}}
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Ten Full Refits with Exact SHAP ($s = 42\text{--}51$): Means, Paired $\mathrm{EBM}-\mathrm{XGB}$ [95\% $t$-CI], and EBM-Lower Count}
+\label{tab:refits}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Metric} & \textbf{XGB} & \textbf{EBM} & \textbf{Diff. [95\% CI]} & \textbf{Low.} \\
+\midrule
+Test $R^2$ & 0.849 & 0.816 & $-$0.033 [$-$0.037, $-$0.030] & 10/10 \\
+Test RMSE & 0.4480 & 0.4949 & +0.047 [+0.042, +0.052] & 0/10 \\
+SHAP $\mathrm{SENS}_{\max}$ & 0.218 & 0.168 & $-$0.051 [$-$0.055, $-$0.046] & 10/10 \\
+SHAP $\rho$ & 0.950 & 0.968 & +0.018 [+0.016, +0.021] & 0/10 \\
+SHAP Top-1 (\%) & 94.56 & 95.26 & +0.69 [$-$0.46, +1.84] & 3/10 \\
+SRG $\Delta$ (Med) & 0.564 & 0.562 & $-$0.002 [$-$0.019, +0.014] & 6/10 \\
+SRG $\Delta$ (Mean) & 0.722 & 0.645 & $-$0.077 [$-$0.105, $-$0.048] & 10/10 \\
+SHAP $k_{0.90}$ & 4.07 & 4.35 & +0.28 [+0.23, +0.33] & 0/10 \\
+PDP $\Upsilon$ MedInc & 0.471 & 0.565 & +0.095 [+0.087, +0.103] & 0/10 \\
+PDP $\Upsilon$ Lat. & $-$0.553 & $-$0.436 & +0.117 [+0.041, +0.194] & 1/10 \\
+PDP $\Upsilon$ Lon. & $-$0.450 & $-$0.253 & +0.197 [+0.119, +0.275] & 0/10 \\
+PDP $\Upsilon$ $\{\mathrm{Lat.},\mathrm{Lon.}\}$ & 0.538 & 0.468 & $-$0.070 [$-$0.075, $-$0.064] & 10/10 \\
+Cond. $\Upsilon$ Lat. & 0.209 & 0.220 & +0.011 [+0.008, +0.013] & 0/10 \\
+PDP Dev ($\times$$10^\{3\}$) & 11.06 & 5.85 & $-$5.21 [$-$7.48, $-$2.95] & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Estimator Noise Audit and Exact SHAP}
+Table II exposes a critical methodological pitfall. At max\_evals = 33, permutation SHAP carried strictly zero noise for EBM (max difference 0.00) yet injected substantial Monte Carlo noise into XGBoost on unperturbed inputs: noise max-sensitivity = 0.2119, noise Spearman $\rho$ = 0.9356, and noise top-1 retention = 93.42\% (MAE vs. exact TreeSHAP = 0.0256). Increasing the budget to max\_evals = 129 cut XGBoost estimator noise sharply (noise $\mathrm{SENS}_{\max}$ = 0.0882, $\rho$ = 0.9742, MAE = 0.0100) and moved XGBoost's perturbation $\mathrm{SENS}_{\max}$ from 0.3181 to 0.2431 (exact TreeSHAP: 0.2086) and $\rho$ from 0.9085 to 0.9372 (exact: 0.9503). Unmeasured permutation variance therefore exaggerates---and can distort---stability contrasts between tree ensembles and low-order additive models~\cite{chen2023algorithms}.
+
+Crucially, removing estimator noise does not eliminate the architectural contrast. On s = 42 with exact SHAP for both models, paired bootstrap 95\% CIs (EBM $-$ XGBoost) were -0.0498 [-0.0617, -0.0387] for $\mathrm{SENS}_{\max}$ and +0.0101 [+0.0043, +0.0161] for $\rho$ (top-1 retention: +3.08 pp [+0.65, +5.68]). Across all 10/10 full refits (Table III), EBM remained 23.2\% less sensitive ($-$0.051 [$-$0.055, $-$0.046]) and more rank-stable (+0.018 [+0.016, +0.021]), whereas top-1 retention (+0.69 [$-$0.46, +1.84] pp; EBM lower in 3/10) included zero and showed no statistically reliable cross-model difference.
+
+\subsection{Faithfulness and Spatial Extrapolation Diagnostics}
+Fig. 2 displays ten-refit exact-SHAP feature-flipping curves. MIF removal induced far steeper shifts than random or LIF orderings for both models, confirming local faithfulness. Replacing medians with means widened SRG $\Delta$ by 28.0\% for XGBoost (0.564 to 0.722) and 14.8\% for EBM (0.562 to 0.645), because skewed-feature means lie further off-manifold~\cite{blucher2024decoupling,hooker2021unrestricted}. Notably, median imputation showed no cross-model gap (CI includes zero), whereas mean imputation favoured XGBoost in 10/10 refits (Table III)---confirming that occlusion baselines govern cross-model comparisons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_shap_faithfulness.png}
+\caption{Exact-SHAP feature-flipping curves (10-refit mean $\pm$ 1 SD) comparing MIF, LIF, and Random removal under (a) median and (b) mean imputation.}
+\label{fig:fig2_shap_faithfulness}
+\end{figure}
+
+Fig. 3 resolves the apparent contradiction in global PDP faithfulness. Single-feature $\Upsilon_j$ peaked for MedInc (0.565 EBM vs. 0.471 XGBoost), where EBM's additive structure produced smoother, parallel ICE curves while XGBoost exhibited heterogeneous ICE slopes~\cite{goldstein2015peeking}. Conversely, univariate Latitude (-0.553 XGBoost; -0.436 EBM) and Longitude (-0.450; -0.253) were strongly negative in every refit. Yet evaluating the joint spatial pair $\{\mathrm{Latitude}, \mathrm{Longitude}\}$ swung $\Upsilon_S$ sharply positive (0.538 XGBoost; 0.468 EBM), and a 20-bin conditional Latitude reconstruction was also positive (0.209; 0.220).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_pdp_coefficients.png}
+\caption{Ten-refit PDP explainability coefficients $\Upsilon_S$ (mean $\pm$ SD): univariate predictors vs. 20-bin Conditional Latitude and Joint $\{\mathrm{Latitude}, \mathrm{Longitude}\}$ reconstructions.}
+\label{fig:fig3_pdp_coefficients}
+\end{figure}
+
+EBM's glass-box structure reveals the exact mechanism on s = 42. Among its 10 pairwise terms, EBM paired Latitude with HouseAge, AveOccup, Longitude, and its centred Latitude PDP equalled its Latitude main shape plus the background-averaged interactions to 8.9e-16. Along the grid, the averaged Latitude--Longitude term varied more (SD 0.473) than the Latitude main shape (SD 0.276) despite explaining only 3.0\% of test prediction variance: 59.6\% of coordinate pairs evaluated by marginal Latitude PDP fell into 0.2$^\circ$ cells containing zero training observations (vs. 1.3\% of test points). Consequently, EBM's standalone Latitude main term achieved positive $\Upsilon$ = 0.116, whereas marginalising its off-manifold interactions drove full Latitude PDP to $\Upsilon$ = -0.420~\cite{szepannek2023howmuch,apley2020visualizing}.
+
+\subsection{Stability, Sensitivity, Sparsity, and Efficiency}
+Fig. 4 synthesises robustness and runtime trade-offs. Under exact SHAP (Fig. 4a--b), XGBoost's steeper local tree-boundary responses produced larger mean maximum prediction shifts (0.289 vs. 0.199), driving higher $\mathrm{SENS}_{\max}$ (0.218 vs. 0.168)~\cite{yeh2019infidelity}. Globally, PDP exhibited a ranking ceiling effect: EBM's smallest adjacent importance gap on s = 42 (0.0079) exceeded its largest mean shift $|\Delta I_j|$ (0.0015) by 5.2$\times$, locking Spearman $\rho$ = 1.0000 in 10/10 refits, whereas XGBoost's tighter tail gap (0.0017 vs. 0.0036 shift) permitted minor swaps in 2/10 refits (8/10 perfect $\rho$; 100\% top-1 retention for both). Reporting curve deviation $|\Delta\mathrm{PD}|$ (Fig. 4c) uncovered clear architectural divergence: XGBoost deviated 1.9$\times$ more than EBM across all 10/10 refits (11.06 vs. 5.85 $\times$ $10^{-3}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_stability_sensitivity.png}
+\caption{Robustness, estimator-noise, and efficiency panel: (a) SHAP Spearman $\rho$ across estimators, (b) permutation-SHAP noise vs. exact $\mathrm{SENS}_{\max}$, (c) 10-refit PDP curve deviation, and (d) clean median runtime scaling (n = 50--200, log scale).}
+\label{fig:fig4_stability_sensitivity}
+\end{figure}
+
+Sparsity traded off against stability: across all 10/10 refits, XGBoost-SHAP was more compact at $\tau$ = 0.90 (4.07 vs. 4.35 features; consistent at 70\%, 80\%, and 95\%), while global PDP required 5 features at 90\% for both models (5 vs. 6 at 95\%). Finally, Fig. 4d demonstrates that SHAP latency is governed by estimator choice rather than model class. At n = 200, exact closed-form EBM SHAP ran in 5.3 ms (119$\times$ faster than EBM permutation SHAP at 0.627 s), while for XGBoost, interventional TreeSHAP (3.630 s) cut high-budget Perm(129) latency (12.13 s) by 3.3$\times$ and path-dependent TreeSHAP reached 0.119 s (21.7$\times$ faster than Perm(33) at 2.576 s; PDP: 0.184 s XGBoost, 0.029 s EBM).
+
+\section{Practical Implications For Business Information Systems}
+Because BIS stakeholders hold distinct goals and bear asymmetric failure risks~\cite{langer2021what}, Table IV maps five stakeholder roles to priority XAI dimensions. Separating method-level mechanics from dataset-specific outcomes yields five operational guidelines:
+
+\begin{table}[t]
+\centering
+\caption{Stakeholders of Explanations in Business Information Systems}
+\label{tab:stakeholders}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright}p{1.65cm}>{\raggedright}p{2.25cm}>{\raggedright}p{2.45cm}>{\raggedright\arraybackslash}p{1.65cm}@{}}
+\toprule
+\textbf{Stakeholder} & \textbf{Goal} & \textbf{Key Dimensions} & \textbf{Failure Risk} \\
+\midrule
+\textbf{(D) Developers} & Debug behaviour \& interactions & Faithfulness, sensitivity, cost & Organisation \\
+\textbf{(A) Auditors} & Verify model vs. policy claims & Faithfulness, stability, settings & Org.; regulators \\
+\textbf{(R) Regulators} & Check compliance \& rationale & Stability; fairness (out of scope) & Decision subjects \\
+\textbf{(P) Deployer} & Justify decisions at scale & Cost, stability, accuracy & Organisation \\
+\textbf{(S) Subjects} & Understand \& contest outcomes & Stable, sparse reasons; accuracy & Themselves \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{1) Audit and Eliminate Estimator Noise Before Model Selection (D, A):} Governance pipelines must log the SHAP estimator, verify unperturbed estimator noise on the exact evaluation statistics, and mandate exact estimators (TreeSHAP or closed-form additive SHAP) whenever available.
+
+\noindent\textit{2) Pair Rank Stability with Magnitude and Baseline Metadata (A, R):} Because rank metrics saturate when adjacent gaps exceed noise, compliance audits~\cite{seth2025bridging} must report curve deviation $|\Delta\mathrm{PD}|$, perturbation scale, and dual occlusion baselines (median and mean) alongside SRG.
+
+\noindent\textit{3) Inspect Dependent Predictors Jointly (D, A, S):} Univariate PDP can turn negative---or even be adversarially masked~\cite{xin2025pitfalls}---in extrapolation regions. Valuation teams should check univariate curves with $\Upsilon_S$ and ICE, and present correlated spatial pairs jointly.
+
+\noindent\textit{4) Maintain Two Audit Ledgers (A, R):} Organisations should archive both evaluation-protocol settings and per-decision provenance (model version, background sample, estimator, seed) to reproduce any served explanation.
+
+\noindent\textit{5) Weigh Accuracy Costs and Proxy-Fairness Risks Explicitly (P, R, S):} On California Housing, EBM's higher stability cost roughly US\$4,696 in block-group RMSE without improving top-1 feature retention, while exact estimators rendered SHAP inexpensive for both models. Moreover, Latitude or Longitude ranked first locally in 91.8\% (XGBoost) and 78.6\% (EBM) of predictions: in individual credit or valuation systems, location can proxy protected attributes, requiring dedicated fairness testing beyond these five dimensions~\cite{xin2025pitfalls}.
+
+\section{Limitations And Future Work}
+Four limitations bound generalisation. First, results derive from one historical census block-group benchmark with US\$500,001 right-censoring and two fixed configurations trained under asymmetric tuning budgets (75 vs. 15 fits); multi-domain enterprise datasets (credit, energy, industrial telemetry) and symmetric nested tuning are needed. Second, the ten refits resample the same 20,640 observations without re-tuning, so paired t-intervals may slightly understate population uncertainty. Third, perturbations tested one noise scale (1\% SD) and marginal feature flipping still creates off-manifold spatial pairs; future work should incorporate ALE~\cite{apley2020visualizing}, grouped/conditional feature replacement~\cite{blucher2024decoupling,aas2021explaining}, and multiple perturbation radii. Fourth, objective metrics do not measure human comprehension or fairness, motivating user studies and disparate-impact audits.
+
+\section{Conclusion}
+Evaluating SHAP and PDP+ICE across optimised XGBoost and EBM regressors demonstrates that predictive accuracy is not synonymous with explanation quality. Auditing permutation SHAP revealed substantial Monte Carlo noise for depth-5 XGBoost against zero noise for pairwise EBM; removing this confound via exact interventional estimators across ten full refits confirmed that EBM remains 23.2\% less input-sensitive, more locally rank-stable, and substantially lower in PDP curve deviation, whereas XGBoost achieves lower RMSE and sparser attributions with comparable top-1 retention. Joint spatial PDP turned negative univariate Latitude and Longitude coefficients sharply positive, proving that off-manifold extrapolation---not PDP error---drives univariate failure. Exact estimators cut latency to milliseconds for EBM and seconds or less for XGBoost, enabling practical, multi-dimensional XAI auditing in trustworthy business information systems.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
