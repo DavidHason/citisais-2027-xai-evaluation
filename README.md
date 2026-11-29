@@ -71,6 +71,7 @@ Business Information Systems (BIS) increasingly pair machine learning regression
 ```text
 citisais-2027-xai-evaluation/
 ├── README.md                                                                # Project documentation & reproduction guide
+├── requirements.txt                                                         # Pinned Python dependencies
 ├── .gitignore                                                               # Ignore rules for Python, LaTeX build files, and caches
 ├── run_extended_analysis.py                                                 # 10-refit exact SHAP, noise audit, spatial PDP, and timing pipeline
 ├── generate_figures.py                                                      # Generates 300-dpi IEEE single-column figures from results.json
@@ -113,7 +114,8 @@ Install the required Python packages into a fresh virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install numpy pandas scipy scikit-learn xgboost shap interpret joblib matplotlib python-docx
+pip install -r requirements.txt
+# or: pip install numpy pandas scipy scikit-learn xgboost shap interpret joblib matplotlib python-docx
 ```
 
 ---
