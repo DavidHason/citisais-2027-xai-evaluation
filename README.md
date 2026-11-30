@@ -10,7 +10,7 @@
 
 ## Overview
 
-This repository contains the reproducible code, experimental outputs, figures, LaTeX/BibTeX sources, Overleaf bundle, and compiled PDFs for the CITISAIS 2027 research manuscript:
+This repository contains the reproducible code, experimental outputs, figures, LaTeX/BibTeX sources, and the compiled blind-review PDF for the CITISAIS 2027 research manuscript:
 
 > **Accuracy Is Not Explanation Quality: Multi-Dimensional Quantitative Evaluation of SHAP and Partial Dependence on Glass-Box and Black-Box Regressors**
 > *Australian Institute of Higher Education (AIH), Sydney, Australia*
@@ -122,8 +122,6 @@ citisais-2027-xai-evaluation/
 ├── main.tex                                                                 # Revised 6-page IEEEtran LaTeX manuscript
 ├── references.bib                                                           # 26 verified IEEEtran BibTeX references
 ├── README_OVERLEAF.txt                                                      # Overleaf compilation & submission notes
-├── citisais2027_overleaf_revised.zip                                        # Ready-to-upload Overleaf project archive
-├── combined - Accuracy_Is_Not_Explanation_Quality__Multi_Dimensional.pdf    # Compiled 6-page IEEE conference paper PDF
 ├── paper_comparison_audit.md                                                # Comparative technical & editorial revision audit
 ├── Paper_Revision_Prompt_for_AI_Agent.pdf                                   # Reviewer-feedback revision prompt document
 └── Final_Proofreading_and_Checking_Prompt.pdf                               # Final pre-submission proofreading checklist prompt
@@ -205,7 +203,7 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-**Overleaf:** Upload `citisais2027_overleaf_revised.zip` via *New Project → Upload Project*, ensure compiler is set to `pdfLaTeX` and main document is `main.tex`, and recompile. `main.tex` has a review-mode switch: `\blindtrue` (default) builds the anonymous double-blind version with an anonymised repository link; set `\blindfalse` for camera-ready (named authors, GitHub link) and add co-authors in the marked author block.
+**Overleaf:** Create a new project, upload `main.tex`, `references.bib`, and the `figures/` folder, set the compiler to `pdfLaTeX` with `main.tex` as the main document, and recompile. `main.tex` has a review-mode switch: `\blindtrue` (default) builds the anonymous double-blind version with an anonymised repository link; set `\blindfalse` for camera-ready (named authors, GitHub link) and add co-authors in the marked author block.
 
 ---
 

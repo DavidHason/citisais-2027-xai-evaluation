@@ -1,6 +1,6 @@
 CITISAIS 2027 - Accuracy Is Not Explanation Quality (revised, November 2026)
 
-1. Overleaf: New Project -> Upload Project -> select this zip.
+1. Overleaf: New Project -> Upload Project -> upload main.tex, references.bib and the figures/ folder (or a zip of them).
 2. Menu -> Compiler: pdfLaTeX; Main document: main.tex. Recompile (BibTeX runs automatically).
 3. Review mode: line "\blindtrue" in main.tex builds the double-blind version (anonymous
    authors, anonymised repository link). Change it to "\blindfalse" for camera-ready
