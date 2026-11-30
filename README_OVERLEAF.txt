@@ -6,6 +6,8 @@ CITISAIS 2027 - Accuracy Is Not Explanation Quality (revised, November 2026)
    authors, anonymised repository link). Change it to "\blindfalse" for camera-ready
    (named authors + https://github.com/DavidHason/citisais-2027-xai-evaluation) and add
    the co-authors in the marked author block.
-4. Blind version: 6 pages, US Letter. Before submitting, create the anonymised mirror at
-   https://anonymous.4open.science (ID: citisais-2027-xai-evaluation) or edit \repolink.
-5. figures/fig1_pipeline.png is not used in this version (removed for space) but kept for reference.
+4. Blind version: 6 pages, US Letter. The anonymised mirror that \repolink points to is
+   https://anonymous.4open.science/r/citisais-2027-xai-evaluation/ (refresh it after each push).
+5. All four figures in figures/ are used (Fig. 1 is the pipeline diagram).
+6. CITISAIS wants a Word file: after compiling, run "npm install" and "npm run build" in
+   manuscript_word/ to regenerate Accuracy_Is_Not_Explanation_Quality_revised_blind.docx.

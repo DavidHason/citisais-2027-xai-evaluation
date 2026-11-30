@@ -15,14 +15,14 @@ This repository contains the reproducible code, experimental outputs, figures, L
 > **Accuracy Is Not Explanation Quality: Multi-Dimensional Quantitative Evaluation of SHAP and Partial Dependence on Glass-Box and Black-Box Regressors**
 > *Australian Institute of Higher Education (AIH), Sydney, Australia*
 
-Business Information Systems (BIS) increasingly pair machine learning regression predictions with post-hoc explanations, yet predictive accuracy does not guarantee faithful, stable, or efficient interpretability. This study conducts a controlled, five-dimensional quantitative evaluation of **SHapley Additive exPlanations (SHAP)** and **Partial Dependence Plots (PDP)**—supplemented by **Individual Conditional Expectation (ICE)** curves—across two tabular regression architectures on the **California Housing** benchmark ($N = 20{,}640$, 8 predictors):
+Business Information Systems (BIS) increasingly pair machine learning regression predictions with post-hoc explanations, yet predictive accuracy does not guarantee faithful, stable, or efficient interpretability. This study conducts a controlled, five-dimensional quantitative evaluation of **SHapley Additive exPlanations (SHAP)** and **Partial Dependence Plots (PDP)**—supplemented by **Individual Conditional Expectation (ICE)** curves—across two tabular regression architectures on the **California Housing** benchmark ($N = 20{,}640$, 8 predictors), replicated on **UCI Bike Sharing** ($N = 17{,}379$, 11 predictors):
 
 - **Black-box regressor:** Extreme Gradient Boosting (**XGBoost**)
 - **Glass-box regressor:** Explainable Boosting Machine (**EBM**, $\mathrm{GA}^2\mathrm{M}$)
 
 ### Key Contributions
 
-1. **Provenance-Tagged Five-Dimensional Evaluation Framework:** Unifies local SHAP and global PDP+ICE metrics across **Faithfulness**, **Stability**, **Sensitivity**, **Sparsity**, and **Computational Efficiency**, explicitly distinguishing reused, adapted, and study-specific metrics.
+1. **Provenance-Tagged Five-Dimensional Evaluation Framework:** Unifies local SHAP and global PDP+ICE metrics across **Faithfulness**, **Stability**, **Sensitivity**, **Sparsity**, and **Computational Efficiency**, explicitly distinguishing reused, adapted, and new metrics.
 2. **Permutation-SHAP Estimator-Noise Audit & 10-Refit Exact-SHAP Evaluation:** Demonstrates that antithetic permutation SHAP is mathematically exact (zero estimator variance) for pairwise-additive EBM yet injects substantial Monte Carlo noise into depth-5 XGBoost ($\mathrm{SENS}_{\max} = 0.2119$ on unperturbed inputs at `max_evals=33`). Eliminating this confound using **exact interventional TreeSHAP** (XGBoost) and **exact closed-form Shapley values** (EBM, matching permutation SHAP to $< 10^{-14}$) across **10 full refits** ($s = 42\text{--}51$) with paired 95% $t$-intervals ($\mathrm{df} = 9$) narrows—but preserves—the architectural gap.
 3. **Quantitative Resolution of Spatial PDP Extrapolation:** Combines univariate $\Upsilon_j$, joint bivariate $\{\text{Latitude}, \text{Longitude}\}$ $\Upsilon_S$, 20-quantile-bin conditional $\Upsilon$, exact EBM term decomposition, and an off-manifold $0.2^\circ$ cell audit to prove why dominant spatial predictors yield negative single-feature PDP explainability coefficients yet turn sharply positive jointly.
 4. **Exact-Estimator Efficiency Scaling & Stakeholder-Tagged BIS Governance:** Benchmarks clean median runtimes across $n \in \{50, 100, 200\}$ and maps five BIS stakeholder roles (Developers, Auditors, Regulators, Deployers, Decision Subjects) to operational governance guidelines.
@@ -31,13 +31,13 @@ Business Information Systems (BIS) increasingly pair machine learning regression
 
 ## November 2026 Revision: Second Dataset, Controls, and Disparity Audit
 
-The revised manuscript (`main.tex`, compiled PDF `Accuracy_Is_Not_Explanation_Quality_revised_blind.pdf`) adds the following. Full change log: [`CHANGES_REVISION_2026-11.md`](CHANGES_REVISION_2026-11.md).
+The revised manuscript (`main.tex`, compiled PDF `Accuracy_Is_Not_Explanation_Quality_revised_blind.pdf`, Word version `Accuracy_Is_Not_Explanation_Quality_revised_blind.docx` for CITISAIS submission) adds the following. Full change log: [`CHANGES_REVISION_2026-11.md`](CHANGES_REVISION_2026-11.md).
 
 | Addition | Key result | Script → output |
 | :--- | :--- | :--- |
 | **Second dataset: UCI Bike Sharing** (hourly, $N = 17{,}379$, 11 non-spatial predictors; same hyperparameters; 10 refits; noise 1/5/10% SD) | EBM less sensitive and more rank-stable than XGBoost in 10/10 refits at every radius; XGBoost more accurate ($R^2$ 0.947 vs 0.900); XGBoost's sparsity advantage does not replicate; no materially negative PDP $\Upsilon$ without spatial dependence | `run_bike_sharing_analysis.py` → `results_revision/bike_sharing_10refits_midpoint.json` |
 | **Split-threshold tie control** | XGBoost's default histogram thresholds sit on observed values: a ±0.001 nudge changed 100% of Bike test predictions (1.5% with midpoint thresholds) and inflated SENS$_{\max}$ 91×; on California only 0.209 → 0.202 | `scripts_revision/split_threshold_tie_diagnostic.py`, `scripts_revision/ca_s42_midpoint_threshold_control.py` |
-| **Equal-budget EBM tuning** (15 configs × 5 folds = 75 fits) | Higher-capacity EBM halves the accuracy gap ($R^2$ 0.834 vs 0.849) but becomes **more** sensitive (+0.019 [+0.014, +0.024]) and **less** rank-stable (−0.013 [−0.016, −0.010]) than XGBoost in 10/10 refits; ablation attributes most of this to boosting intensity (lr × rounds) | `run_ca_revision_controls.py tune / refits --ebm tuned`, `run_ebm_capacity_ablation.py` |
+| **Equal-budget EBM tuning** (15 configs × 5 folds = 75 fits) | Higher-capacity EBM more than halves the accuracy gap ($R^2$ 0.834 vs 0.849) but becomes **more** sensitive (+0.019 [+0.014, +0.024]) and **less** rank-stable (−0.013 [−0.016, −0.010]) than XGBoost in 10/10 refits; ablation attributes most of this to boosting intensity (lr × rounds) | `run_ca_revision_controls.py tune / refits --ebm tuned`, `run_ebm_capacity_ablation.py` |
 | **Spatial-proxy disparity audit** (California; location as proxy) | Observed north/south favourable-outcome ratio 0.797; predictions 0.778 (XGB) / 0.782 (EBM); errors balanced; removing coordinates raises the ratio to ~0.83 but creates a ~US$10k north–south residual gap | `run_ca_revision_controls.py fairness` → `results_revision/ca_spatial_proxy_disparity_audit.json` |
 
 ### Reproducing the revision experiments
@@ -110,9 +110,11 @@ citisais-2027-xai-evaluation/
 ├── results_revision/                                                        # Revision: all new result JSONs
 ├── CHANGES_REVISION_2026-11.md                                              # Revision change log and author decisions
 ├── Accuracy_Is_Not_Explanation_Quality_revised_blind.pdf                    # Revised 6-page blind-review PDF
+├── Accuracy_Is_Not_Explanation_Quality_revised_blind.docx                   # Same paper as a Word file (CITISAIS submission format)
+├── manuscript_word/                                                         # Converts main.tex into the IEEE two-column Word file
 ├── run_extended_analysis.py                                                 # 10-refit exact SHAP, noise audit, spatial PDP, and timing pipeline
 ├── generate_figures.py                                                      # Generates 300-dpi IEEE single-column figures from results.json
-├── build_paper.py                                                           # Programmatically builds paper.docx and paper.tex from results.json
+├── build_paper.py                                                           # Original (pre-revision) generator of paper.docx/paper.tex from results.json
 ├── results.json                                                             # Complete empirical outputs (primary split, multi-seed, 10 refits)
 ├── figures/
 │   ├── fig1_pipeline.png                                                    # Fig. 1: Five-dimensional experimental pipeline diagram
@@ -120,7 +122,7 @@ citisais-2027-xai-evaluation/
 │   ├── fig3_pdp_coefficients.png                                            # Fig. 3: Univariate, 20-bin conditional, and joint spatial PDP Upsilon
 │   └── fig4_stability_sensitivity.png                                       # Fig. 4: Estimator noise, robustness, PDP deviation, and runtime scaling
 ├── main.tex                                                                 # Revised 6-page IEEEtran LaTeX manuscript
-├── references.bib                                                           # 26 verified IEEEtran BibTeX references
+├── references.bib                                                           # 29 verified IEEEtran BibTeX references
 ├── README_OVERLEAF.txt                                                      # Overleaf compilation & submission notes
 ├── paper_comparison_audit.md                                                # Comparative technical & editorial revision audit
 ├── Paper_Revision_Prompt_for_AI_Agent.pdf                                   # Reviewer-feedback revision prompt document
@@ -184,9 +186,9 @@ Generates all four 300-dpi IEEE single-column (`3.5 in`) PNG figures in `figures
 python3 generate_figures.py
 ```
 
-### 4. Rebuild Manuscript Sources (`paper.docx` & `paper.tex`)
+### 4. Rebuild the Original Manuscript Sources (`paper.docx` & `paper.tex`)
 
-Populates all tables, inline metrics, equations, and synced IEEE citations programmatically from `results.json`:
+The pre-revision generator. It populates tables, inline metrics, equations, and IEEE citations programmatically from `results.json`; the current manuscript is `main.tex` (steps 5 and 6):
 
 ```bash
 python3 build_paper.py
@@ -205,6 +207,16 @@ pdflatex main.tex
 
 **Overleaf:** Create a new project, upload `main.tex`, `references.bib`, and the `figures/` folder, set the compiler to `pdfLaTeX` with `main.tex` as the main document, and recompile. `main.tex` has a review-mode switch: `\blindtrue` (default) builds the anonymous double-blind version with an anonymised repository link; set `\blindfalse` for camera-ready (named authors, GitHub link) and add co-authors in the marked author block.
 
+### 6. Build the Word Version
+
+CITISAIS asks for a Word file. After compiling `main.tex` (step 5), convert it to the IEEE two-column `.docx` (Python 3, Node.js 18+); details in [`manuscript_word/README.md`](manuscript_word/README.md):
+
+```bash
+cd manuscript_word
+npm install
+npm run build    # writes ../Accuracy_Is_Not_Explanation_Quality_revised_blind.docx
+```
+
 ---
 
 ## Citation
@@ -214,7 +226,7 @@ If you use this evaluation framework, code, or empirical results in your researc
 ```bibtex
 @inproceedings{hasonrudd2027accuracy,
   title     = {Accuracy Is Not Explanation Quality: Multi-Dimensional Quantitative Evaluation of SHAP and Partial Dependence on Glass-Box and Black-Box Regressors},
-  author    = {{[Student Author]} and Hason Rudd, David and {[Co-Author TBC]}},
+  author    = {Hason Rudd, David and {[Co-authors TBC]}},
   booktitle = {Proceedings of the International Conference on Information Technology, Information Systems and Artificial Intelligence Security (CITISAIS 2027)},
   year      = {2027},
   note      = {Australian Institute of Higher Education, Sydney, Australia}

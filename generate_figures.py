@@ -72,21 +72,21 @@ def make_fig1_pipeline():
         ))
 
     box(0.15, 6.08, 9.7, 0.96,
-        "1. California Housing (N = 20,640; 8 Predictors; 10 Refits, s = 42..51)",
-        "Primary Split s=42 (16,512 Train / 4,128 Test)  +  9 Full Split/Model Refits",
-        fc=BG_LIGHT, ec=NAVY, title_color=NAVY, ts=5.15, bs=4.70)
+        "1. California Housing (N = 20,640; 8 predictors) + Bike Sharing (N = 17,379; 11)",
+        "80:20 splits; 10 full refits per dataset (s = 42..51); primary split s = 42",
+        fc=BG_LIGHT, ec=NAVY, title_color=NAVY, ts=4.95, bs=4.60)
 
     arrow(2.55, 6.03, 2.55, 5.56)
     arrow(7.45, 6.03, 7.45, 5.56)
 
     box(0.15, 4.46, 4.65, 1.04,
         "2a. Black-Box: XGBoost",
-        "RandomizedSearchCV (15 x 5-fold)\n400 trees, depth 5, lr 0.10",
-        fc=BG_BLUE, ec=BLUE, title_color=BLUE, ts=5.65, bs=4.75)
+        "75-fit search: 400 trees, depth 5, lr 0.10\nhistogram vs. midpoint split thresholds",
+        fc=BG_BLUE, ec=BLUE, title_color=BLUE, ts=5.65, bs=4.45)
     box(5.20, 4.46, 4.65, 1.04,
         "2b. Glass-Box: EBM (GA2M)",
-        "RandomizedSearchCV (5 x 3-fold)\n150 rounds, 10 pairwise terms",
-        fc=BG_TEAL, ec=TEAL, title_color=TEAL, ts=5.65, bs=4.75)
+        "15-fit: 150 rounds, 10 pairs\nequal-budget 75-fit: 500 rounds, 15 pairs",
+        fc=BG_TEAL, ec=TEAL, title_color=TEAL, ts=5.65, bs=4.45)
 
     arrow(2.45, 4.40, 2.45, 3.92, BLUE)
     arrow(3.15, 4.40, 6.85, 3.92, BLUE)
@@ -95,26 +95,26 @@ def make_fig1_pipeline():
 
     box(0.15, 2.68, 4.65, 1.18,
         "3a. Local: Exact & Perm SHAP",
-        "Interventional TreeSHAP / Closed-Form\n+ PermSHAP Noise Audit (bg=100, n=200)",
-        fc=BG_BLUE, ec=NAVY, title_color=NAVY, ts=5.45, bs=4.55)
+        "Interventional TreeSHAP / closed form\n+ PermSHAP noise audit (bg = 100, n = 200)",
+        fc=BG_BLUE, ec=NAVY, title_color=NAVY, ts=5.45, bs=4.45)
     box(5.20, 2.68, 4.65, 1.18,
         "3b. Global: PDP + ICE Suite",
-        "30-pt Univariate, Joint {Lat, Lon}\n& Conditional Upsilon (bg=200) + ICE",
-        fc=BG_TEAL, ec=NAVY, title_color=NAVY, ts=5.45, bs=4.55)
+        "30-pt univariate, joint pair &\nconditional \u03d2 (bg = 200) + ICE",
+        fc=BG_TEAL, ec=NAVY, title_color=NAVY, ts=5.45, bs=4.45)
 
     arrow(2.45, 2.62, 2.45, 2.18)
     arrow(7.55, 2.62, 7.55, 2.18)
 
     box(0.15, 1.18, 9.7, 0.94,
-        "4. Five-Dimension Audit (20 Perturbations @ 1% SD; Paired 95% t-CIs)",
-        "Faithfulness (SRG, Upsilon) | Stability (rho, |dI|) | Sensitivity (SENSmax, |dPD|) | Sparsity | Cost",
-        fc="#FAFAFC", ec=NAVY, lw=0.85, title_color=NAVY, ts=5.2, bs=4.45)
+        "4. Five-Dimension Audit (20 perturbations at 1/5/10% SD; paired 95% t-CIs)",
+        "Faithfulness (SRG, \u03d2) | Stability (\u03c1, |\u0394I|) | Sensitivity (SENSmax, |\u0394PD|) | Sparsity | Cost",
+        fc="#FAFAFC", ec=NAVY, lw=0.85, title_color=NAVY, ts=5.0, bs=4.40)
 
     arrow(5.0, 1.12, 5.0, 0.78, AMBER)
 
     box(0.15, 0.08, 9.7, 0.66,
-        "5. Stakeholder-Tagged BIS Governance (Dev, Auditor, Regulator, Org, Subject)",
-        fc=BG_AMBER, ec=AMBER, title_color=AMBER, ts=4.95)
+        "5. Controls (tuning budget, threshold ties, proxy disparity) + BIS Governance",
+        fc=BG_AMBER, ec=AMBER, title_color=AMBER, ts=4.85)
 
     plt.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
     plt.savefig(FIG_DIR / "fig1_pipeline.png", dpi=300, facecolor="white")

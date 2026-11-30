@@ -1,0 +1,12 @@
+{
+  "name": "citisais-2027-manuscript-word",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the IEEE two-column Word (.docx) version of main.tex",
+  "scripts": {
+    "build": "python3 tex2spec.py .. spec.json && node build_docx.js spec.json paper_raw.docx && python3 postprocess.py paper_raw.docx ../Accuracy_Is_Not_Explanation_Quality_revised_blind.docx"
+  },
+  "dependencies": {
+    "docx": "9.8.1"
+  }
+}

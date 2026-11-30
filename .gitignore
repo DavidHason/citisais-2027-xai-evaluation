@@ -66,3 +66,9 @@ Desktop.ini
 california_housing.csv
 hour.csv
 day.csv
+
+# Word build intermediates (manuscript_word/)
+manuscript_word/node_modules/
+manuscript_word/package-lock.json
+manuscript_word/spec.json
+manuscript_word/*_raw.docx
