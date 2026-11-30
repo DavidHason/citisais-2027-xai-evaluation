@@ -224,7 +224,7 @@ npm run build    # writes ../Accuracy_Is_Not_Explanation_Quality_revised_blind.d
 If you use this evaluation framework, code, or empirical results in your research, please cite:
 
 ```bibtex
-@inproceedings{hasonrudd2027accuracy,
+@inproceedings{citisais2027accuracy,
   title     = {Accuracy Is Not Explanation Quality: Multi-Dimensional Quantitative Evaluation of SHAP and Partial Dependence on Glass-Box and Black-Box Regressors},
   author    = {Hason Rudd, David and {[Co-authors TBC]}},
   booktitle = {Proceedings of the International Conference on Information Technology, Information Systems and Artificial Intelligence Security (CITISAIS 2027)},
