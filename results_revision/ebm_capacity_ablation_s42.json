@@ -1,0 +1,154 @@
+{
+  "original_config": {
+    "learning_rate": 0.05,
+    "max_leaves": 5,
+    "min_samples_leaf": 2,
+    "max_rounds": 150,
+    "interactions": 10
+  },
+  "tuned_config": {
+    "min_samples_leaf": 5,
+    "max_rounds": 500,
+    "max_leaves": 7,
+    "learning_rate": 0.1,
+    "interactions": 15
+  },
+  "california": {
+    "XGBoost": {
+      "mean_max_sensitivity": 0.20858467402522943,
+      "mean_spearman": 0.9503392857142858,
+      "top1_retention_pct": 92.975,
+      "mean_max_pred_change": 0.2699324615299702,
+      "r2": 0.8482396493640975
+    },
+    "tuned": {
+      "params": {
+        "min_samples_leaf": 5,
+        "max_rounds": 500,
+        "max_leaves": 7,
+        "learning_rate": 0.1,
+        "interactions": 15
+      },
+      "mean_max_sensitivity": 0.21927129184913816,
+      "mean_spearman": 0.9364464285714287,
+      "top1_retention_pct": 92.5,
+      "mean_max_pred_change": 0.2951457989289557,
+      "r2": 0.8328518434616294,
+      "n_pairwise_terms": 15
+    },
+    "original": {
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaves": 5,
+        "min_samples_leaf": 2,
+        "max_rounds": 150,
+        "interactions": 10
+      },
+      "mean_max_sensitivity": 0.1587830022367169,
+      "mean_spearman": 0.9604761904761906,
+      "top1_retention_pct": 96.05,
+      "mean_max_pred_change": 0.18522985525592553,
+      "r2": 0.808127691666637,
+      "n_pairwise_terms": 10
+    },
+    "tuned_revert_interactions": {
+      "params": {
+        "min_samples_leaf": 5,
+        "max_rounds": 500,
+        "max_leaves": 7,
+        "learning_rate": 0.1,
+        "interactions": 10
+      },
+      "mean_max_sensitivity": 0.20849723197280173,
+      "mean_spearman": 0.9288690476190479,
+      "top1_retention_pct": 94.39999999999999,
+      "mean_max_pred_change": 0.27322647904703673,
+      "r2": 0.8273731536422964,
+      "n_pairwise_terms": 10
+    },
+    "tuned_revert_max_leaves": {
+      "params": {
+        "min_samples_leaf": 5,
+        "max_rounds": 500,
+        "max_leaves": 5,
+        "learning_rate": 0.1,
+        "interactions": 15
+      },
+      "mean_max_sensitivity": 0.20674447481687178,
+      "mean_spearman": 0.9471488095238096,
+      "top1_retention_pct": 94.15,
+      "mean_max_pred_change": 0.26079394210207196,
+      "r2": 0.836476348219114,
+      "n_pairwise_terms": 15
+    },
+    "tuned_revert_min_samples_leaf": {
+      "params": {
+        "min_samples_leaf": 2,
+        "max_rounds": 500,
+        "max_leaves": 7,
+        "learning_rate": 0.1,
+        "interactions": 15
+      },
+      "mean_max_sensitivity": 0.2188459688852224,
+      "mean_spearman": 0.936809523809524,
+      "top1_retention_pct": 93.075,
+      "mean_max_pred_change": 0.2931994500433895,
+      "r2": 0.8327994092298825,
+      "n_pairwise_terms": 15
+    },
+    "tuned_revert_learning_rate+max_rounds": {
+      "params": {
+        "min_samples_leaf": 5,
+        "max_rounds": 150,
+        "max_leaves": 7,
+        "learning_rate": 0.05,
+        "interactions": 15
+      },
+      "mean_max_sensitivity": 0.1784292452973199,
+      "mean_spearman": 0.949779761904762,
+      "top1_retention_pct": 94.75,
+      "mean_max_pred_change": 0.22481507195777525,
+      "r2": 0.8212290666772062,
+      "n_pairwise_terms": 15
+    }
+  },
+  "bike": {
+    "XGBoost_midpoint": {
+      "mean_max_sensitivity": 1.0695732621558982,
+      "mean_spearman": 0.9976022727272728,
+      "top1_retention_pct": 99.97500000000001,
+      "mean_max_pred_change": 0.5044617301225662,
+      "r2": 0.9490114878259303
+    },
+    "original": {
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaves": 5,
+        "min_samples_leaf": 2,
+        "max_rounds": 150,
+        "interactions": 10
+      },
+      "mean_max_sensitivity": 0.40388077101201797,
+      "mean_spearman": 0.9999181818181819,
+      "top1_retention_pct": 100.0,
+      "mean_max_pred_change": 0.42817854375949366,
+      "r2": 0.9063279338556178,
+      "n_pairwise_terms": 10
+    },
+    "tuned": {
+      "params": {
+        "min_samples_leaf": 5,
+        "max_rounds": 500,
+        "max_leaves": 7,
+        "learning_rate": 0.1,
+        "interactions": 15
+      },
+      "mean_max_sensitivity": 1.570429556259654,
+      "mean_spearman": 0.9996954545454546,
+      "top1_retention_pct": 99.97500000000001,
+      "mean_max_pred_change": 1.5706429043796089,
+      "r2": 0.9143230141365489,
+      "n_pairwise_terms": 15
+    }
+  }
+}

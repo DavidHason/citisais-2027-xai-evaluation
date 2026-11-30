@@ -1,0 +1,2180 @@
+{
+  "variant": "ebm_tuned",
+  "xgb_params": {
+    "n_estimators": 400,
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "subsample": 1.0,
+    "colsample_bytree": 0.8,
+    "objective": "reg:squarederror"
+  },
+  "ebm_params": {
+    "min_samples_leaf": 5,
+    "max_rounds": 500,
+    "max_leaves": 7,
+    "learning_rate": 0.1,
+    "interactions": 15
+  },
+  "summary": {
+    "r2": {
+      "xgb_mean": 0.8493184386433453,
+      "ebm_mean": 0.8341928553556791,
+      "diff_mean": -0.015125583287666066,
+      "ci_low": -0.016938874413339373,
+      "ci_high": -0.01331229216199276,
+      "ebm_lower_count": 10,
+      "n": 10
+    },
+    "rmse": {
+      "xgb_mean": 0.44797258823513586,
+      "ebm_mean": 0.46998124559079757,
+      "diff_mean": 0.022008657355661737,
+      "ci_low": 0.019141949491314564,
+      "ci_high": 0.02487536522000891,
+      "ebm_lower_count": 0,
+      "n": 10
+    },
+    "shap_sens_max": {
+      "xgb_mean": 0.2181769822189473,
+      "ebm_mean": 0.23701292559217252,
+      "diff_mean": 0.018835943373225215,
+      "ci_low": 0.014150627078596587,
+      "ci_high": 0.023521259667853844,
+      "ebm_lower_count": 0,
+      "n": 10
+    },
+    "shap_spearman": {
+      "xgb_mean": 0.9495934523809524,
+      "ebm_mean": 0.9365827380952384,
+      "diff_mean": -0.013010714285714287,
+      "ci_low": -0.015669461756744794,
+      "ci_high": -0.010351966814683781,
+      "ebm_lower_count": 10,
+      "n": 10
+    },
+    "shap_top1_pct": {
+      "xgb_mean": 94.565,
+      "ebm_mean": 93.8875,
+      "diff_mean": -0.6774999999999978,
+      "ci_low": -1.4220408230962003,
+      "ci_high": 0.06704082309620474,
+      "ebm_lower_count": 8,
+      "n": 10
+    },
+    "srg_median": {
+      "xgb_mean": 0.5644182226210832,
+      "ebm_mean": 0.5455519142568386,
+      "diff_mean": -0.01886630836424477,
+      "ci_low": -0.0341688850709634,
+      "ci_high": -0.003563731657526147,
+      "ebm_lower_count": 7,
+      "n": 10
+    },
+    "srg_mean": {
+      "xgb_mean": 0.7223638017727063,
+      "ebm_mean": 0.7387487480132099,
+      "diff_mean": 0.016384946240503694,
+      "ci_low": -0.013556664919555886,
+      "ci_high": 0.046326557400563274,
+      "ebm_lower_count": 5,
+      "n": 10
+    },
+    "shap_k90": {
+      "xgb_mean": 4.072000000000001,
+      "ebm_mean": 4.3740000000000006,
+      "diff_mean": 0.30200000000000005,
+      "ci_low": 0.24190718124763239,
+      "ci_high": 0.3620928187523677,
+      "ebm_lower_count": 0,
+      "n": 10
+    },
+    "pdp_curve_dev": {
+      "xgb_mean": 0.011063525752107327,
+      "ebm_mean": 0.009770889782833598,
+      "diff_mean": -0.0012926359692737278,
+      "ci_low": -0.003385996186133179,
+      "ci_high": 0.0008007242475857235,
+      "ebm_lower_count": 6,
+      "n": 10
+    },
+    "pdp_upsilon_medinc": {
+      "xgb_mean": 0.47053652172825766,
+      "ebm_mean": 0.4433969168935839,
+      "diff_mean": -0.027139604834673647,
+      "ci_low": -0.035946809004476304,
+      "ci_high": -0.01833240066487099,
+      "ebm_lower_count": 10,
+      "n": 10
+    },
+    "pdp_upsilon_lat": {
+      "xgb_mean": -0.5530271987694061,
+      "ebm_mean": -0.34415422826277015,
+      "diff_mean": 0.20887297050663595,
+      "ci_low": 0.14267511021921161,
+      "ci_high": 0.27507083079406025,
+      "ebm_lower_count": 0,
+      "n": 10
+    },
+    "pdp_upsilon_joint": {
+      "xgb_mean": 0.5377208419549258,
+      "ebm_mean": 0.5575290955849661,
+      "diff_mean": 0.019808253630040306,
+      "ci_low": 0.014675112437449369,
+      "ci_high": 0.024941394822631243,
+      "ebm_lower_count": 0,
+      "n": 10
+    }
+  },
+  "refits": [
+    {
+      "seed": 42,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.44594632638275394,
+          "mae": 0.294018757701798,
+          "r2": 0.8482396493640975
+        },
+        "EBM": {
+          "rmse": 0.46800902237488556,
+          "mae": 0.31610633357030216,
+          "r2": 0.8328518434616294
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.20858467402522943,
+          "sd_max_sensitivity": 0.10899146236782443,
+          "median_max_sensitivity": 0.1807370363717819,
+          "max_max_sensitivity": 0.5461381328313355,
+          "mean_spearman": 0.9503392857142858,
+          "sd_spearman_obs": 0.04229247964649785,
+          "top1_retention_pct": 92.975,
+          "mean_max_pred_change": 0.2699324615299702,
+          "sparsity": {
+            "t70": 2.595,
+            "t80": 3.18,
+            "t90": 4.135,
+            "t95": 4.93
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8429240995086729,
+              "lif_auc": 0.2577675992064178,
+              "random_auc": 0.6558877580156551,
+              "srg_delta": 0.5851565003022551
+            },
+            "mean": {
+              "mif_auc": 1.0131529009342193,
+              "lif_auc": 0.3664258844219148,
+              "random_auc": 0.8313210213213461,
+              "srg_delta": 0.6467270165123045
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.21927129184913816,
+          "sd_max_sensitivity": 0.09601187139305718,
+          "median_max_sensitivity": 0.1944785605969853,
+          "max_max_sensitivity": 0.5597068691068565,
+          "mean_spearman": 0.9364464285714287,
+          "sd_spearman_obs": 0.04600824230006475,
+          "top1_retention_pct": 92.5,
+          "mean_max_pred_change": 0.2951457989289557,
+          "sparsity": {
+            "t70": 2.695,
+            "t80": 3.365,
+            "t90": 4.37,
+            "t95": 5.28
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8617201389914696,
+              "lif_auc": 0.2853050998530294,
+              "random_auc": 0.6541596510785087,
+              "srg_delta": 0.5764150391384402
+            },
+            "mean": {
+              "mif_auc": 1.0879240180250802,
+              "lif_auc": 0.35262904264340983,
+              "random_auc": 0.7916305782299145,
+              "srg_delta": 0.7352949753816704
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 50.0,
+          "XGBoost_lat_or_lon_pct": 83.5,
+          "EBM_lat_pct": 45.0,
+          "EBM_lat_or_lon_pct": 77.0
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 0.9988095238095237,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.009830522306805894,
+          "max_mean_imp_change": 0.0035784223110391423,
+          "min_adj_imp_gap": 0.001728198082236565,
+          "per_feature_imp": {
+            "MedInc": 0.507280770962997,
+            "HouseAge": 0.04443564429742767,
+            "AveRooms": 0.2530356117259384,
+            "AveBedrms": 0.013563038216713511,
+            "Population": 0.029995654429102223,
+            "AveOccup": 0.254763809808175,
+            "Latitude": 0.8637816327177045,
+            "Longitude": 0.6641235112890623
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0020969243859194687,
+            "HouseAge": 0.002185080267092237,
+            "AveRooms": 0.00331728700558441,
+            "AveBedrms": 0.0002575774287082628,
+            "Population": 0.0016870552811037646,
+            "AveOccup": 0.0015902594197120285,
+            "Latitude": 0.003192036770276324,
+            "Longitude": 0.0035784223110391423
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.01184528664102157,
+            "HouseAge": 0.014096947602182613,
+            "AveRooms": 0.010009078026314589,
+            "AveBedrms": 0.010902105336636301,
+            "Population": 0.010996728626141913,
+            "AveOccup": 0.007812836558123438,
+            "Latitude": 0.00569885282407848,
+            "Longitude": 0.007282342839948247
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4582995718822317,
+              "HouseAge": -0.00306281266705577,
+              "AveRooms": 0.11738313719570026,
+              "AveBedrms": -0.01940576948697781,
+              "Population": -0.018870103439884378,
+              "AveOccup": 0.07583434996533112,
+              "Latitude": -0.5674537577214624,
+              "Longitude": -0.5809448573411853
+            },
+            "joint_lat_lon": 0.5370025690549007,
+            "conditional_20bin": {
+              "Latitude": 0.2211171236917171,
+              "Longitude": 0.23638922450132005
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.008343279143544336,
+          "max_mean_imp_change": 0.002138880550400729,
+          "min_adj_imp_gap": 0.003972908248819861,
+          "per_feature_imp": {
+            "MedInc": 0.44192827511282906,
+            "HouseAge": 0.04602165897237924,
+            "AveRooms": 0.22367176333820296,
+            "AveBedrms": 0.027827363469867108,
+            "Population": 0.03180027171868697,
+            "AveOccup": 0.26445523331445736,
+            "Latitude": 0.8232754155530044,
+            "Longitude": 0.5989700602987531
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0015020759617812933,
+            "HouseAge": 0.0005824837465791325,
+            "AveRooms": 0.0007380115679117921,
+            "AveBedrms": 0.00034826435838797786,
+            "Population": 0.0006570977553163771,
+            "AveOccup": 0.0012609059016101265,
+            "Latitude": 0.001617078617271911,
+            "Longitude": 0.002138880550400729
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.008933608431012078,
+            "HouseAge": 0.0073967396822983865,
+            "AveRooms": 0.008750223854119197,
+            "AveBedrms": 0.010033670190561016,
+            "Population": 0.008917212205714483,
+            "AveOccup": 0.008204877055938215,
+            "Latitude": 0.007195387128353765,
+            "Longitude": 0.0073145146003575565
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4419834817599523,
+              "HouseAge": -0.009043125138403107,
+              "AveRooms": 0.0979253123773206,
+              "AveBedrms": -0.01222629411906806,
+              "Population": -0.02045250518015118,
+              "AveOccup": 0.0695159065478691,
+              "Latitude": -0.3311755329424828,
+              "Longitude": -0.2338409370830643
+            },
+            "joint_lat_lon": 0.5519282465748605,
+            "conditional_20bin": {
+              "Latitude": 0.22496692466381885,
+              "Longitude": 0.24154388430433826
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.4463793025705428,
+          "mae": 0.2950862211469786,
+          "r2": 0.8505758901537246
+        },
+        "EBM": {
+          "rmse": 0.4629797816319666,
+          "mae": 0.3166804892024845,
+          "r2": 0.8392553119413797
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.2298057603972895,
+          "sd_max_sensitivity": 0.1161264425346797,
+          "median_max_sensitivity": 0.1952690496307774,
+          "max_max_sensitivity": 0.5439453779733986,
+          "mean_spearman": 0.9490297619047621,
+          "sd_spearman_obs": 0.04891629709237737,
+          "top1_retention_pct": 92.15,
+          "mean_max_pred_change": 0.2949525089561939,
+          "sparsity": {
+            "t70": 2.5,
+            "t80": 3.04,
+            "t90": 4.0,
+            "t95": 4.83
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.779718722216785,
+              "lif_auc": 0.26157916825264693,
+              "random_auc": 0.6450066726235673,
+              "srg_delta": 0.518139553964138
+            },
+            "mean": {
+              "mif_auc": 1.0404398618265986,
+              "lif_auc": 0.3814474082365632,
+              "random_auc": 0.881576785991434,
+              "srg_delta": 0.6589924535900354
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.2588765448172209,
+          "sd_max_sensitivity": 0.13871647222113848,
+          "median_max_sensitivity": 0.2170195987576949,
+          "max_max_sensitivity": 0.8842695711277636,
+          "mean_spearman": 0.9318095238095239,
+          "sd_spearman_obs": 0.05021534887184064,
+          "top1_retention_pct": 93.27499999999999,
+          "mean_max_pred_change": 0.3242814217608334,
+          "sparsity": {
+            "t70": 2.62,
+            "t80": 3.265,
+            "t90": 4.245,
+            "t95": 5.16
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8155613345990567,
+              "lif_auc": 0.2905369494588218,
+              "random_auc": 0.6593852357027672,
+              "srg_delta": 0.5250243851402349
+            },
+            "mean": {
+              "mif_auc": 1.021745990594326,
+              "lif_auc": 0.3745597261225832,
+              "random_auc": 0.8431268141538342,
+              "srg_delta": 0.6471862644717428
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 56.00000000000001,
+          "XGBoost_lat_or_lon_pct": 88.0,
+          "EBM_lat_pct": 54.0,
+          "EBM_lat_or_lon_pct": 85.0
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 0.9988095238095237,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.010208337294499928,
+          "max_mean_imp_change": 0.0030441982560076297,
+          "min_adj_imp_gap": 0.001828720966980505,
+          "per_feature_imp": {
+            "MedInc": 0.49517078881821697,
+            "HouseAge": 0.028489167018045887,
+            "AveRooms": 0.26081784157903115,
+            "AveBedrms": 0.020828639555796932,
+            "Population": 0.022657360522777437,
+            "AveOccup": 0.24531989319721398,
+            "Latitude": 0.925413800880462,
+            "Longitude": 0.6555241598381938
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0030441982560076297,
+            "HouseAge": 0.002556664632250541,
+            "AveRooms": 0.0016129272453742794,
+            "AveBedrms": 0.0005651426132694945,
+            "Population": 0.0007332982179617279,
+            "AveOccup": 0.0019115285109708364,
+            "Latitude": 0.0028348321330808448,
+            "Longitude": 0.0015213904847120486
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.011489437289287646,
+            "HouseAge": 0.012011166093498473,
+            "AveRooms": 0.008759596753617125,
+            "AveBedrms": 0.008711882881571882,
+            "Population": 0.011226527374237752,
+            "AveOccup": 0.0111463667253653,
+            "Latitude": 0.008980391376857003,
+            "Longitude": 0.009341329861564248
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4864486934267015,
+              "HouseAge": 0.006833234742726013,
+              "AveRooms": 0.12998190246709063,
+              "AveBedrms": -0.0036627044073913595,
+              "Population": -0.003089538068627995,
+              "AveOccup": 0.06976787948353247,
+              "Latitude": -0.6486053250624009,
+              "Longitude": -0.4227659968954913
+            },
+            "joint_lat_lon": 0.5380026285240062,
+            "conditional_20bin": {
+              "Latitude": 0.22074528008974226,
+              "Longitude": 0.22453848977159996
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.008447119743415308,
+          "max_mean_imp_change": 0.001354502887449402,
+          "min_adj_imp_gap": 0.008726557494525888,
+          "per_feature_imp": {
+            "MedInc": 0.43957082109642626,
+            "HouseAge": 0.0448814274107316,
+            "AveRooms": 0.20928580248899614,
+            "AveBedrms": 0.022364562094330638,
+            "Population": 0.036154869916205715,
+            "AveOccup": 0.27649192598754047,
+            "Latitude": 0.9188695057155637,
+            "Longitude": 0.5959908878585372
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.001354502887449402,
+            "HouseAge": 0.001055860586608208,
+            "AveRooms": 0.001300556645606954,
+            "AveBedrms": 0.00022462073080722293,
+            "Population": 0.0005660274811489782,
+            "AveOccup": 0.0010313034143461213,
+            "Latitude": 0.001344760375499382,
+            "Longitude": 0.0011588753784514904
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.009275264939176431,
+            "HouseAge": 0.008946701737649113,
+            "AveRooms": 0.008773736862330446,
+            "AveBedrms": 0.008763704777828719,
+            "Population": 0.008731374419951905,
+            "AveOccup": 0.008218132204986395,
+            "Latitude": 0.006806245908276311,
+            "Longitude": 0.00806179709712314
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4418945761823335,
+              "HouseAge": 0.004510784469187734,
+              "AveRooms": 0.09940346780199749,
+              "AveBedrms": 0.003115350194126676,
+              "Population": -0.002562469758201402,
+              "AveOccup": 0.07305778147606434,
+              "Latitude": -0.5168277131035728,
+              "Longitude": -0.18076986467898037
+            },
+            "joint_lat_lon": 0.5561393795953331,
+            "conditional_20bin": {
+              "Latitude": 0.23038208161801998,
+              "Longitude": 0.23128232884829236
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.4293966108254113,
+          "mae": 0.2903774643244392,
+          "r2": 0.8649994636084267
+        },
+        "EBM": {
+          "rmse": 0.4551109347465021,
+          "mae": 0.31583517670046946,
+          "r2": 0.8483463700477037
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.21628273215066762,
+          "sd_max_sensitivity": 0.10804037919660672,
+          "median_max_sensitivity": 0.19062325291623244,
+          "max_max_sensitivity": 0.6672352131244842,
+          "mean_spearman": 0.9437857142857144,
+          "sd_spearman_obs": 0.04812147602512351,
+          "top1_retention_pct": 95.39999999999999,
+          "mean_max_pred_change": 0.28236522287130356,
+          "sparsity": {
+            "t70": 2.485,
+            "t80": 3.135,
+            "t90": 4.135,
+            "t95": 5.025
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8193350574187934,
+              "lif_auc": 0.2808196711167693,
+              "random_auc": 0.6546911883559079,
+              "srg_delta": 0.5385153863020241
+            },
+            "mean": {
+              "mif_auc": 1.0694146996736524,
+              "lif_auc": 0.3380366501025856,
+              "random_auc": 0.807747138699866,
+              "srg_delta": 0.7313780495710669
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.2354982669701596,
+          "sd_max_sensitivity": 0.10863547289877637,
+          "median_max_sensitivity": 0.21107812379093022,
+          "max_max_sensitivity": 0.7022550934082035,
+          "mean_spearman": 0.9350059523809525,
+          "sd_spearman_obs": 0.0543033929513085,
+          "top1_retention_pct": 93.10000000000001,
+          "mean_max_pred_change": 0.31987929641076956,
+          "sparsity": {
+            "t70": 2.72,
+            "t80": 3.44,
+            "t90": 4.515,
+            "t95": 5.445
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8065032423219209,
+              "lif_auc": 0.3017766706357512,
+              "random_auc": 0.6251963632047037,
+              "srg_delta": 0.5047265716861697
+            },
+            "mean": {
+              "mif_auc": 1.1072652957628386,
+              "lif_auc": 0.3361861864529233,
+              "random_auc": 0.795083588407594,
+              "srg_delta": 0.7710791093099153
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 69.5,
+          "XGBoost_lat_or_lon_pct": 92.5,
+          "EBM_lat_pct": 65.0,
+          "EBM_lat_or_lon_pct": 89.5
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.006340562185400631,
+          "max_mean_imp_change": 0.0024059757073566805,
+          "min_adj_imp_gap": 0.006080528557439027,
+          "per_feature_imp": {
+            "MedInc": 0.4735129449719614,
+            "HouseAge": 0.03224708645615958,
+            "AveRooms": 0.2583919764322064,
+            "AveBedrms": 0.013920417936584953,
+            "Population": 0.02616655789872055,
+            "AveOccup": 0.26653860917091327,
+            "Latitude": 0.8381378675712123,
+            "Longitude": 0.6307416999523393
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0024059757073566805,
+            "HouseAge": 0.001821667807868457,
+            "AveRooms": 0.0019728220457402384,
+            "AveBedrms": 0.0005986377008655021,
+            "Population": 0.0008158848686396802,
+            "AveOccup": 0.0016969891714066377,
+            "Latitude": 0.0015561271583917902,
+            "Longitude": 0.0019495425509343301
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.006675306925177563,
+            "HouseAge": 0.006168424431762359,
+            "AveRooms": 0.0059854405057926914,
+            "AveBedrms": 0.005455383825053764,
+            "Population": 0.005980147218704217,
+            "AveOccup": 0.005340482058965914,
+            "Latitude": 0.006932293104846032,
+            "Longitude": 0.0081870194129025
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.461797711886921,
+              "HouseAge": 0.008804147687334507,
+              "AveRooms": 0.12958125184326053,
+              "AveBedrms": -0.003367976042720766,
+              "Population": -0.00319768553642108,
+              "AveOccup": 0.08256842600448333,
+              "Latitude": -0.4273632526544029,
+              "Longitude": -0.32689450476566284
+            },
+            "joint_lat_lon": 0.5549335129665836,
+            "conditional_20bin": {
+              "Latitude": 0.19770212290241318,
+              "Longitude": 0.2601071176474352
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.00848987322427251,
+          "max_mean_imp_change": 0.002247770004078248,
+          "min_adj_imp_gap": 0.007481610568482344,
+          "per_feature_imp": {
+            "MedInc": 0.44991351401513324,
+            "HouseAge": 0.04252369212743901,
+            "AveRooms": 0.21595015776883394,
+            "AveBedrms": 0.02056064856112479,
+            "Population": 0.03504208155895667,
+            "AveOccup": 0.2824691343255306,
+            "Latitude": 0.8659200535874116,
+            "Longitude": 0.6046738473685251
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.002247770004078248,
+            "HouseAge": 0.0010015437334942438,
+            "AveRooms": 0.0017530453778350137,
+            "AveBedrms": 0.00017626936276205607,
+            "Population": 0.0013655520013626785,
+            "AveOccup": 0.0006429435525102057,
+            "Latitude": 0.0021172320749985652,
+            "Longitude": 0.0011837571419575533
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.00922860249558928,
+            "HouseAge": 0.008171487495990806,
+            "AveRooms": 0.008921006899190172,
+            "AveBedrms": 0.009119932928275043,
+            "Population": 0.009742481964954166,
+            "AveOccup": 0.005230499798841553,
+            "Latitude": 0.009338480195814545,
+            "Longitude": 0.008166494015524519
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4436506447800792,
+              "HouseAge": 0.007219769521597863,
+              "AveRooms": 0.10646761786171421,
+              "AveBedrms": 0.00159972341412018,
+              "Population": -0.004443724985552011,
+              "AveOccup": 0.08048733066900038,
+              "Latitude": -0.3137533758669315,
+              "Longitude": -0.16570221563030008
+            },
+            "joint_lat_lon": 0.5738648623538873,
+            "conditional_20bin": {
+              "Latitude": 0.2013422652670852,
+              "Longitude": 0.26351410939164255
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.441272368638073,
+          "mae": 0.29389851233782,
+          "r2": 0.8532542070334035
+        },
+        "EBM": {
+          "rmse": 0.4624523390740142,
+          "mae": 0.32039769895033177,
+          "r2": 0.8388292776028572
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.21936825361011816,
+          "sd_max_sensitivity": 0.11638241367211688,
+          "median_max_sensitivity": 0.18831638229112502,
+          "max_max_sensitivity": 0.6350997800187875,
+          "mean_spearman": 0.9484107142857144,
+          "sd_spearman_obs": 0.03886282457484242,
+          "top1_retention_pct": 94.1,
+          "mean_max_pred_change": 0.2975366972386837,
+          "sparsity": {
+            "t70": 2.61,
+            "t80": 3.185,
+            "t90": 4.15,
+            "t95": 5.005
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8546586186811328,
+              "lif_auc": 0.28328324846923353,
+              "random_auc": 0.6752838212633506,
+              "srg_delta": 0.5713753702118993
+            },
+            "mean": {
+              "mif_auc": 1.05734551936388,
+              "lif_auc": 0.35954229320399467,
+              "random_auc": 0.835629658981139,
+              "srg_delta": 0.6978032261598854
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.24347538959241777,
+          "sd_max_sensitivity": 0.12437340467440813,
+          "median_max_sensitivity": 0.20910437607677404,
+          "max_max_sensitivity": 0.699980922460228,
+          "mean_spearman": 0.9360952380952382,
+          "sd_spearman_obs": 0.045002402348542636,
+          "top1_retention_pct": 94.75,
+          "mean_max_pred_change": 0.33260907366575165,
+          "sparsity": {
+            "t70": 2.735,
+            "t80": 3.33,
+            "t90": 4.375,
+            "t95": 5.3
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.866387553967084,
+              "lif_auc": 0.2926047800580658,
+              "random_auc": 0.6435371111470202,
+              "srg_delta": 0.5737827739090182
+            },
+            "mean": {
+              "mif_auc": 1.0490870466600501,
+              "lif_auc": 0.335412219462613,
+              "random_auc": 0.7744578723962826,
+              "srg_delta": 0.7136748271974371
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 63.5,
+          "XGBoost_lat_or_lon_pct": 91.5,
+          "EBM_lat_pct": 63.5,
+          "EBM_lat_or_lon_pct": 87.0
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.012450464161105141,
+          "max_mean_imp_change": 0.005815378020459133,
+          "min_adj_imp_gap": 0.005560104078146111,
+          "per_feature_imp": {
+            "MedInc": 0.49302567451799156,
+            "HouseAge": 0.04376175889150019,
+            "AveRooms": 0.2667893013230373,
+            "AveBedrms": 0.01749578152160431,
+            "Population": 0.02869615689191068,
+            "AveOccup": 0.2723494054011834,
+            "Latitude": 0.8617205841257203,
+            "Longitude": 0.5483979537006689
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.005815378020459133,
+            "HouseAge": 0.0019579187005042283,
+            "AveRooms": 0.002633492540558102,
+            "AveBedrms": 0.0005395740022954527,
+            "Population": 0.0008589915701736567,
+            "AveOccup": 0.0029564054187440846,
+            "Latitude": 0.001970305055491278,
+            "Longitude": 0.0019052362285057688
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.015006623820960515,
+            "HouseAge": 0.016703022647152326,
+            "AveRooms": 0.013317146369069796,
+            "AveBedrms": 0.012997063703089978,
+            "Population": 0.014242995802561406,
+            "AveOccup": 0.011311144517362112,
+            "Latitude": 0.005374301711221532,
+            "Longitude": 0.01065141471742346
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.46791024214282195,
+              "HouseAge": 0.0066457381397054816,
+              "AveRooms": 0.12353525882637095,
+              "AveBedrms": -0.00637407765920428,
+              "Population": -0.003550457410569585,
+              "AveOccup": 0.08243825024775575,
+              "Latitude": -0.5014257494065439,
+              "Longitude": -0.26879912898833
+            },
+            "joint_lat_lon": 0.5274664203134157,
+            "conditional_20bin": {
+              "Latitude": 0.20033424931506538,
+              "Longitude": 0.24994833039580078
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 0.9988095238095237,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.008582714201493624,
+          "max_mean_imp_change": 0.001464682483360441,
+          "min_adj_imp_gap": 0.0037403855964041055,
+          "per_feature_imp": {
+            "MedInc": 0.42974721471294364,
+            "HouseAge": 0.04723386832079142,
+            "AveRooms": 0.2240264646906641,
+            "AveBedrms": 0.01585582727911982,
+            "Population": 0.050974253917195525,
+            "AveOccup": 0.3019975982046275,
+            "Latitude": 0.8390989120373352,
+            "Longitude": 0.5454454658658063
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0010875067302440616,
+            "HouseAge": 0.0008478566836139959,
+            "AveRooms": 0.0009075324848728222,
+            "AveBedrms": 0.0001292794484658825,
+            "Population": 0.000698205806120239,
+            "AveOccup": 0.0010595808107901894,
+            "Latitude": 0.001464682483360441,
+            "Longitude": 0.0013374397190758225
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.01003331143407632,
+            "HouseAge": 0.009341881346696248,
+            "AveRooms": 0.009095232836997024,
+            "AveBedrms": 0.0097027860029577,
+            "Population": 0.00947168342229512,
+            "AveOccup": 0.0076772699072828075,
+            "Latitude": 0.006659718031466376,
+            "Longitude": 0.006679830630177392
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4279909612232009,
+              "HouseAge": 0.0037147514595801123,
+              "AveRooms": 0.10493582648293054,
+              "AveBedrms": 0.000893077568827616,
+              "Population": -0.004910113648276981,
+              "AveOccup": 0.08575955864307971,
+              "Latitude": -0.331251963558963,
+              "Longitude": -0.11348997347801748
+            },
+            "joint_lat_lon": 0.5590551470548322,
+            "conditional_20bin": {
+              "Latitude": 0.20292174909391703,
+              "Longitude": 0.2546770595056024
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.45220733133774127,
+          "mae": 0.30177517805466936,
+          "r2": 0.8480690333507621
+        },
+        "EBM": {
+          "rmse": 0.4751069078368549,
+          "mae": 0.32332597167451066,
+          "r2": 0.8322919949635448
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.20343051560133432,
+          "sd_max_sensitivity": 0.1065154382159476,
+          "median_max_sensitivity": 0.1769620250393102,
+          "max_max_sensitivity": 0.6310810162893451,
+          "mean_spearman": 0.9580238095238096,
+          "sd_spearman_obs": 0.032833751570561946,
+          "top1_retention_pct": 95.325,
+          "mean_max_pred_change": 0.2712115021049976,
+          "sparsity": {
+            "t70": 2.59,
+            "t80": 3.155,
+            "t90": 4.115,
+            "t95": 5.01
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8764268433395773,
+              "lif_auc": 0.2501044637244195,
+              "random_auc": 0.6704275435246527,
+              "srg_delta": 0.6263223796151578
+            },
+            "mean": {
+              "mif_auc": 1.071423537610099,
+              "lif_auc": 0.31107262091711163,
+              "random_auc": 0.797570789561607,
+              "srg_delta": 0.7603509166929873
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.22293994859569297,
+          "sd_max_sensitivity": 0.11428572730992621,
+          "median_max_sensitivity": 0.1941976131635142,
+          "max_max_sensitivity": 0.8765004686071147,
+          "mean_spearman": 0.9418988095238097,
+          "sd_spearman_obs": 0.04449310009587157,
+          "top1_retention_pct": 94.425,
+          "mean_max_pred_change": 0.30005902763740117,
+          "sparsity": {
+            "t70": 2.71,
+            "t80": 3.375,
+            "t90": 4.44,
+            "t95": 5.345
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.9237034754271083,
+              "lif_auc": 0.2897483311312743,
+              "random_auc": 0.6799597200820826,
+              "srg_delta": 0.633955144295834
+            },
+            "mean": {
+              "mif_auc": 1.0809750460795207,
+              "lif_auc": 0.32130148995719227,
+              "random_auc": 0.7635054151477453,
+              "srg_delta": 0.7596735561223285
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 60.0,
+          "XGBoost_lat_or_lon_pct": 91.5,
+          "EBM_lat_pct": 56.99999999999999,
+          "EBM_lat_or_lon_pct": 90.5
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.012238513291927898,
+          "max_mean_imp_change": 0.0024002494582292476,
+          "min_adj_imp_gap": 0.012702687356112305,
+          "per_feature_imp": {
+            "MedInc": 0.5296102560655195,
+            "HouseAge": 0.0571030735976931,
+            "AveRooms": 0.21966112867167414,
+            "AveBedrms": 0.015557674696481822,
+            "Population": 0.028260362052594128,
+            "AveOccup": 0.2738570642362105,
+            "Latitude": 0.8519083102196641,
+            "Longitude": 0.6431301905410701
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0019445168602970852,
+            "HouseAge": 0.0015828192198479234,
+            "AveRooms": 0.0009997955863282962,
+            "AveBedrms": 0.0007407347791371416,
+            "Population": 0.0011054170759419659,
+            "AveOccup": 0.002273289804968637,
+            "Latitude": 0.0024002494582292476,
+            "Longitude": 0.0015338491316074787
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.015369220405071982,
+            "HouseAge": 0.017213345837593024,
+            "AveRooms": 0.012841406238203235,
+            "AveBedrms": 0.01278900248482821,
+            "Population": 0.012606181432306735,
+            "AveOccup": 0.012530561871329953,
+            "Latitude": 0.007839825326623402,
+            "Longitude": 0.0067185627394666355
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.48118571899765017,
+              "HouseAge": 0.007135326376356277,
+              "AveRooms": 0.09730983250208314,
+              "AveBedrms": -0.011239424808500598,
+              "Population": -0.011600642513519777,
+              "AveOccup": 0.08069074049242053,
+              "Latitude": -0.46319103675843065,
+              "Longitude": -0.4388953867697498
+            },
+            "joint_lat_lon": 0.540427072910137,
+            "conditional_20bin": {
+              "Latitude": 0.21189746945191945,
+              "Longitude": 0.23091075387784854
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.009415978739378574,
+          "max_mean_imp_change": 0.0017712604082317728,
+          "min_adj_imp_gap": 0.00498290267719665,
+          "per_feature_imp": {
+            "MedInc": 0.45414731469721414,
+            "HouseAge": 0.044838589397132714,
+            "AveRooms": 0.1968934175205689,
+            "AveBedrms": 0.019425542613823427,
+            "Population": 0.03985568671993606,
+            "AveOccup": 0.28214072139561913,
+            "Latitude": 0.8114641707678188,
+            "Longitude": 0.5655051996590756
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0013278337525054224,
+            "HouseAge": 0.0017362051747978509,
+            "AveRooms": 0.0017712604082317728,
+            "AveBedrms": 0.00028277905319275644,
+            "Population": 0.0007066639394741819,
+            "AveOccup": 0.0011865548424986022,
+            "Latitude": 0.001603590518021325,
+            "Longitude": 0.0011063542538196913
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.01054290063131222,
+            "HouseAge": 0.012174166258712843,
+            "AveRooms": 0.010396367760464858,
+            "AveBedrms": 0.01057989575240285,
+            "Population": 0.009586273559919334,
+            "AveOccup": 0.007336493995575517,
+            "Latitude": 0.007290062136258257,
+            "Longitude": 0.00742166982038271
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4390150564533015,
+              "HouseAge": -0.0015572319096237575,
+              "AveRooms": 0.09258945657498008,
+              "AveBedrms": -0.0032846829221520046,
+              "Population": -0.011941480130622573,
+              "AveOccup": 0.0771134475389057,
+              "Latitude": -0.3283463660946493,
+              "Longitude": -0.1460707916837367
+            },
+            "joint_lat_lon": 0.5687562087484391,
+            "conditional_20bin": {
+              "Latitude": 0.2135913433525436,
+              "Longitude": 0.23810776905899445
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.44455546628450165,
+          "mae": 0.29792042265904384,
+          "r2": 0.8549900652146292
+        },
+        "EBM": {
+          "rmse": 0.4750940205775797,
+          "mae": 0.3283130583515823,
+          "r2": 0.834382975863642
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.21091374791420484,
+          "sd_max_sensitivity": 0.11010032014105219,
+          "median_max_sensitivity": 0.18449748325592114,
+          "max_max_sensitivity": 0.6306081228494037,
+          "mean_spearman": 0.9467500000000001,
+          "sd_spearman_obs": 0.04558213999177011,
+          "top1_retention_pct": 93.8,
+          "mean_max_pred_change": 0.2807650312781334,
+          "sparsity": {
+            "t70": 2.485,
+            "t80": 3.095,
+            "t90": 4.09,
+            "t95": 4.885
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8229381637927144,
+              "lif_auc": 0.2455175723414868,
+              "random_auc": 0.6484356287652626,
+              "srg_delta": 0.5774205914512276
+            },
+            "mean": {
+              "mif_auc": 1.0120633672270924,
+              "lif_auc": 0.34096175632439557,
+              "random_auc": 0.8213001872909244,
+              "srg_delta": 0.6711016109026968
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.22530080540732061,
+          "sd_max_sensitivity": 0.11475871692524948,
+          "median_max_sensitivity": 0.19860570332074567,
+          "max_max_sensitivity": 0.7969972997567388,
+          "mean_spearman": 0.9272023809523812,
+          "sd_spearman_obs": 0.050422071099212755,
+          "top1_retention_pct": 92.225,
+          "mean_max_pred_change": 0.3035157658447194,
+          "sparsity": {
+            "t70": 2.72,
+            "t80": 3.415,
+            "t90": 4.47,
+            "t95": 5.42
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8026368641338169,
+              "lif_auc": 0.2724001620057749,
+              "random_auc": 0.6081870937201233,
+              "srg_delta": 0.530236702128042
+            },
+            "mean": {
+              "mif_auc": 1.0330364720771428,
+              "lif_auc": 0.36281157034663536,
+              "random_auc": 0.7874256726178043,
+              "srg_delta": 0.6702249017305074
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 57.49999999999999,
+          "XGBoost_lat_or_lon_pct": 90.5,
+          "EBM_lat_pct": 54.0,
+          "EBM_lat_or_lon_pct": 82.5
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.017072687598319192,
+          "max_mean_imp_change": 0.0035872198437411685,
+          "min_adj_imp_gap": 0.004862319454856885,
+          "per_feature_imp": {
+            "MedInc": 0.4629134908686841,
+            "HouseAge": 0.04312354721061961,
+            "AveRooms": 0.28735393636659307,
+            "AveBedrms": 0.030354275140053868,
+            "Population": 0.025491955685196983,
+            "AveOccup": 0.25821650117085304,
+            "Latitude": 0.8570791057776993,
+            "Longitude": 0.6399350868076882
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.001898221100873268,
+            "HouseAge": 0.0035872198437411685,
+            "AveRooms": 0.0028658178869413907,
+            "AveBedrms": 0.0004596471616516882,
+            "Population": 0.001008631897320909,
+            "AveOccup": 0.0021723389805044374,
+            "Latitude": 0.002047242638004315,
+            "Longitude": 0.0014173516789887154
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.020466772073755673,
+            "HouseAge": 0.01991108310172956,
+            "AveRooms": 0.016835067040224878,
+            "AveBedrms": 0.02118132161820927,
+            "Population": 0.02009330134044092,
+            "AveOccup": 0.016097544938574227,
+            "Latitude": 0.010372712460905296,
+            "Longitude": 0.011623698212713723
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.47725289135459836,
+              "HouseAge": 0.008220972951102579,
+              "AveRooms": 0.14132095146098445,
+              "AveBedrms": -0.0022506954197845097,
+              "Population": -0.0038247422619277494,
+              "AveOccup": 0.0775435098052365,
+              "Latitude": -0.5138527593601501,
+              "Longitude": -0.4877951268575398
+            },
+            "joint_lat_lon": 0.5276464235021765,
+            "conditional_20bin": {
+              "Latitude": 0.2288609230114892,
+              "Longitude": 0.22011146763311684
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.010378939154516311,
+          "max_mean_imp_change": 0.0016777033344527608,
+          "min_adj_imp_gap": 0.012932723357164173,
+          "per_feature_imp": {
+            "MedInc": 0.46698851820893084,
+            "HouseAge": 0.049371171363972025,
+            "AveRooms": 0.21824319827507271,
+            "AveBedrms": 0.02199640301442278,
+            "Population": 0.03643844800680785,
+            "AveOccup": 0.28076573185722153,
+            "Latitude": 0.7269643143864739,
+            "Longitude": 0.516653894783397
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0010297509388630748,
+            "HouseAge": 0.0016777033344527608,
+            "AveRooms": 0.0009865599700152592,
+            "AveBedrms": 0.00012064135647357285,
+            "Population": 0.0008171848536166062,
+            "AveOccup": 0.0009057029549748962,
+            "Latitude": 0.0012992270832449305,
+            "Longitude": 0.001354543692017457
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.011327925256113357,
+            "HouseAge": 0.012147839314898741,
+            "AveRooms": 0.010404026584683332,
+            "AveBedrms": 0.014821999928911886,
+            "Population": 0.011168349527582966,
+            "AveOccup": 0.0069547617783700805,
+            "Latitude": 0.007620239902185371,
+            "Longitude": 0.008586370943384762
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4679591972095358,
+              "HouseAge": 0.006418239841647688,
+              "AveRooms": 0.12130531729864324,
+              "AveBedrms": 0.0012532006191382505,
+              "Population": -0.005069912114509467,
+              "AveOccup": 0.07407153188638993,
+              "Latitude": -0.22414163284878574,
+              "Longitude": -0.13115297720561392
+            },
+            "joint_lat_lon": 0.5383875284847646,
+            "conditional_20bin": {
+              "Latitude": 0.23097681186720298,
+              "Longitude": 0.22048951998079613
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 48,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.4515997545068362,
+          "mae": 0.29390284818510903,
+          "r2": 0.8475921540908415
+        },
+        "EBM": {
+          "rmse": 0.4738964710989993,
+          "mae": 0.32046769695026717,
+          "r2": 0.832171049020283
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.2199256925356621,
+          "sd_max_sensitivity": 0.1076938669468955,
+          "median_max_sensitivity": 0.1942372543885317,
+          "max_max_sensitivity": 0.5556294981417723,
+          "mean_spearman": 0.9511011904761906,
+          "sd_spearman_obs": 0.04338760303442288,
+          "top1_retention_pct": 94.89999999999999,
+          "mean_max_pred_change": 0.28224555477499963,
+          "sparsity": {
+            "t70": 2.435,
+            "t80": 3.03,
+            "t90": 3.905,
+            "t95": 4.74
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.7631025178544223,
+              "lif_auc": 0.2842903827317059,
+              "random_auc": 0.6646547455256805,
+              "srg_delta": 0.47881213512271636
+            },
+            "mean": {
+              "mif_auc": 1.0247618325427172,
+              "lif_auc": 0.32775369069539007,
+              "random_auc": 0.8397224784544669,
+              "srg_delta": 0.6970081418473272
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.2354587417101907,
+          "sd_max_sensitivity": 0.11301072993945195,
+          "median_max_sensitivity": 0.2004530182753548,
+          "max_max_sensitivity": 0.7068842890180382,
+          "mean_spearman": 0.9399345238095239,
+          "sd_spearman_obs": 0.047879581238342246,
+          "top1_retention_pct": 94.5,
+          "mean_max_pred_change": 0.3128698824651794,
+          "sparsity": {
+            "t70": 2.575,
+            "t80": 3.225,
+            "t90": 4.26,
+            "t95": 5.14
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.7484819576564272,
+              "lif_auc": 0.2822068124179507,
+              "random_auc": 0.6118681273477264,
+              "srg_delta": 0.4662751452384765
+            },
+            "mean": {
+              "mif_auc": 1.0182587634731166,
+              "lif_auc": 0.3245080996168149,
+              "random_auc": 0.7912739009065807,
+              "srg_delta": 0.6937506638563017
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 57.49999999999999,
+          "XGBoost_lat_or_lon_pct": 95.0,
+          "EBM_lat_pct": 54.50000000000001,
+          "EBM_lat_or_lon_pct": 93.5
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.014000003322510262,
+          "max_mean_imp_change": 0.00256271763267558,
+          "min_adj_imp_gap": 0.006888696556912256,
+          "per_feature_imp": {
+            "MedInc": 0.47241107931566734,
+            "HouseAge": 0.03743782288936974,
+            "AveRooms": 0.2733386201924682,
+            "AveBedrms": 0.019501036380882047,
+            "Population": 0.026389732937794303,
+            "AveOccup": 0.25566069243215805,
+            "Latitude": 0.9171449884089501,
+            "Longitude": 0.653746033485254
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0019083596500718502,
+            "HouseAge": 0.00256271763267558,
+            "AveRooms": 0.0012022052671336104,
+            "AveBedrms": 0.00022541462275747475,
+            "Population": 0.0007862913807960501,
+            "AveOccup": 0.0020291597331481307,
+            "Latitude": 0.0022995161890460693,
+            "Longitude": 0.0013124169824309585
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.02054733498618006,
+            "HouseAge": 0.016923777988304696,
+            "AveRooms": 0.014628104407340307,
+            "AveBedrms": 0.015138585376739492,
+            "Population": 0.01709636911302806,
+            "AveOccup": 0.015473036973178398,
+            "Latitude": 0.006052877485189422,
+            "Longitude": 0.006139940250121683
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4512370423735884,
+              "HouseAge": -0.0007580978475636435,
+              "AveRooms": 0.12613364317903697,
+              "AveBedrms": -0.009950417906945397,
+              "Population": -0.014110513217890253,
+              "AveOccup": 0.06388545513143395,
+              "Latitude": -0.7020039881425884,
+              "Longitude": -0.4194127164455961
+            },
+            "joint_lat_lon": 0.5435105015530365,
+            "conditional_20bin": {
+              "Latitude": 0.20287574461147784,
+              "Longitude": 0.24237928434747236
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 0.9964285714285716,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.017034088407691432,
+          "max_mean_imp_change": 0.002341097499896247,
+          "min_adj_imp_gap": 0.0017598098228947916,
+          "per_feature_imp": {
+            "MedInc": 0.44851317752505415,
+            "HouseAge": 0.04202342413860506,
+            "AveRooms": 0.20580022147224786,
+            "AveBedrms": 0.022743053492581426,
+            "Population": 0.024502863315476218,
+            "AveOccup": 0.2598545882056229,
+            "Latitude": 0.8101487770614698,
+            "Longitude": 0.6124956402283023
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.002341097499896247,
+            "HouseAge": 0.000694984728797194,
+            "AveRooms": 0.0006886865728142858,
+            "AveBedrms": 0.0001765472331296418,
+            "Population": 0.0009945529116429422,
+            "AveOccup": 0.0011166485964932444,
+            "Latitude": 0.001077319725726561,
+            "Longitude": 0.0009612418588555605
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.01934287846059083,
+            "HouseAge": 0.018295024507151793,
+            "AveRooms": 0.021901035242612547,
+            "AveBedrms": 0.021486269483809183,
+            "Population": 0.018068243011969513,
+            "AveOccup": 0.013287286465401615,
+            "Latitude": 0.011285373088733097,
+            "Longitude": 0.012606597001262907
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.41864727956001413,
+              "HouseAge": -0.006752432485064963,
+              "AveRooms": 0.08627967713656515,
+              "AveBedrms": -0.01388188097060894,
+              "Population": -0.015391704045790489,
+              "AveOccup": 0.0654326338688106,
+              "Latitude": -0.38182843177641557,
+              "Longitude": -0.20616208718617957
+            },
+            "joint_lat_lon": 0.5664356097650014,
+            "conditional_20bin": {
+              "Latitude": 0.20238751893369145,
+              "Longitude": 0.24668697785598026
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 49,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.44944434428521857,
+          "mae": 0.295186938038778,
+          "r2": 0.843892241635538
+        },
+        "EBM": {
+          "rmse": 0.4715895582709274,
+          "mae": 0.32110439109314415,
+          "r2": 0.8281296310759415
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.20576037995143928,
+          "sd_max_sensitivity": 0.1106623808689808,
+          "median_max_sensitivity": 0.17284813671711693,
+          "max_max_sensitivity": 0.6578404408853112,
+          "mean_spearman": 0.9529107142857145,
+          "sd_spearman_obs": 0.037691291576048405,
+          "top1_retention_pct": 96.5,
+          "mean_max_pred_change": 0.2797345196455717,
+          "sparsity": {
+            "t70": 2.52,
+            "t80": 3.1,
+            "t90": 4.085,
+            "t95": 4.9
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8474557235743851,
+              "lif_auc": 0.27917410206981,
+              "random_auc": 0.7075554747437127,
+              "srg_delta": 0.5682816215045752
+            },
+            "mean": {
+              "mif_auc": 0.9692488464619964,
+              "lif_auc": 0.3261143986042589,
+              "random_auc": 0.8021492060443414,
+              "srg_delta": 0.6431344478577374
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.23332191444189995,
+          "sd_max_sensitivity": 0.11853468500018713,
+          "median_max_sensitivity": 0.19893858963448324,
+          "max_max_sensitivity": 0.6912868731588484,
+          "mean_spearman": 0.9451190476190477,
+          "sd_spearman_obs": 0.040461936034278695,
+          "top1_retention_pct": 95.15,
+          "mean_max_pred_change": 0.3141606200316478,
+          "sparsity": {
+            "t70": 2.625,
+            "t80": 3.33,
+            "t90": 4.325,
+            "t95": 5.245
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.828642398516965,
+              "lif_auc": 0.29259758197689195,
+              "random_auc": 0.6628155022545026,
+              "srg_delta": 0.5360448165400731
+            },
+            "mean": {
+              "mif_auc": 1.019632373190086,
+              "lif_auc": 0.32715038719787204,
+              "random_auc": 0.754632137892495,
+              "srg_delta": 0.692481985992214
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 66.0,
+          "XGBoost_lat_or_lon_pct": 95.0,
+          "EBM_lat_pct": 63.0,
+          "EBM_lat_or_lon_pct": 93.5
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.008233892638375987,
+          "max_mean_imp_change": 0.0027042532482530494,
+          "min_adj_imp_gap": 0.010221440458445396,
+          "per_feature_imp": {
+            "MedInc": 0.4899980521513856,
+            "HouseAge": 0.0436905325532923,
+            "AveRooms": 0.24071830561131888,
+            "AveBedrms": 0.013433782502452142,
+            "Population": 0.02365522296089754,
+            "AveOccup": 0.2566572587425817,
+            "Latitude": 0.8788312537645547,
+            "Longitude": 0.6711174748595802
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0020172321351067833,
+            "HouseAge": 0.0013909508127540454,
+            "AveRooms": 0.0012274903225285628,
+            "AveBedrms": 0.000346855766599819,
+            "Population": 0.0008998103733692681,
+            "AveOccup": 0.0027042532482530494,
+            "Latitude": 0.002267477997524442,
+            "Longitude": 0.0013689937078050051
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.007978740347425156,
+            "HouseAge": 0.009075846182058263,
+            "AveRooms": 0.009504598338901996,
+            "AveBedrms": 0.008774186367293197,
+            "Population": 0.008086358618984626,
+            "AveOccup": 0.010893277052293236,
+            "Latitude": 0.005711128147194782,
+            "Longitude": 0.0058470060528566445
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.473279130301386,
+              "HouseAge": 0.01036634894554156,
+              "AveRooms": 0.1080209754152417,
+              "AveBedrms": -0.0036751563247261476,
+              "Population": -0.004858574277158967,
+              "AveOccup": 0.08566901256866533,
+              "Latitude": -0.5763119722534853,
+              "Longitude": -0.5348631086293896
+            },
+            "joint_lat_lon": 0.5463570149848288,
+            "conditional_20bin": {
+              "Latitude": 0.19858395466694023,
+              "Longitude": 0.23995167093935055
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.008379438451718837,
+          "max_mean_imp_change": 0.0014897458384001527,
+          "min_adj_imp_gap": 0.005857560721892051,
+          "per_feature_imp": {
+            "MedInc": 0.47166925764784196,
+            "HouseAge": 0.04676468645134651,
+            "AveRooms": 0.21078901667812952,
+            "AveBedrms": 0.02223561451337592,
+            "Population": 0.04090712572945446,
+            "AveOccup": 0.2733016135133793,
+            "Latitude": 0.7911930396883446,
+            "Longitude": 0.613174637474274
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0011977052346710427,
+            "HouseAge": 0.0008141024115758067,
+            "AveRooms": 0.0009101999142870631,
+            "AveBedrms": 0.00037573264839372515,
+            "Population": 0.0008949714574551504,
+            "AveOccup": 0.0009876998902905386,
+            "Latitude": 0.0014897458384001527,
+            "Longitude": 0.000884139325963662
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.009332800070911324,
+            "HouseAge": 0.00741877096760354,
+            "AveRooms": 0.010079397270819223,
+            "AveBedrms": 0.00907005340743362,
+            "Population": 0.008328036274182877,
+            "AveOccup": 0.010908679260377963,
+            "Latitude": 0.00540017489816865,
+            "Longitude": 0.006497595464253507
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4561225194731825,
+              "HouseAge": 0.007326364307298827,
+              "AveRooms": 0.10498095845424271,
+              "AveBedrms": 0.002051737164397216,
+              "Population": -0.006154124332837352,
+              "AveOccup": 0.08220254613528222,
+              "Latitude": -0.3264527995910296,
+              "Longitude": -0.22494214801880985
+            },
+            "joint_lat_lon": 0.5713509203936986,
+            "conditional_20bin": {
+              "Latitude": 0.2013636132413258,
+              "Longitude": 0.2420750457286599
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 50,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.45898421091271174,
+          "mae": 0.3036944575358869,
+          "r2": 0.837837054950621
+        },
+        "EBM": {
+          "rmse": 0.47713305921244437,
+          "mae": 0.32508371567760297,
+          "r2": 0.8247592318370888
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.22095859566001824,
+          "sd_max_sensitivity": 0.11740233494514359,
+          "median_max_sensitivity": 0.18333419051229777,
+          "max_max_sensitivity": 0.6489398543970917,
+          "mean_spearman": 0.9487380952380954,
+          "sd_spearman_obs": 0.04289927072519697,
+          "top1_retention_pct": 95.825,
+          "mean_max_pred_change": 0.2981319959461689,
+          "sparsity": {
+            "t70": 2.4,
+            "t80": 2.945,
+            "t90": 3.935,
+            "t95": 4.825
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8367542973905802,
+              "lif_auc": 0.26483995528891685,
+              "random_auc": 0.6778503562537954,
+              "srg_delta": 0.5719143421016633
+            },
+            "mean": {
+              "mif_auc": 1.1989908550865946,
+              "lif_auc": 0.3225520116090774,
+              "random_auc": 0.8857961263793985,
+              "srg_delta": 0.8764388434775172
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.23087973499100875,
+          "sd_max_sensitivity": 0.1098546004179897,
+          "median_max_sensitivity": 0.1979804794510634,
+          "max_max_sensitivity": 0.6701974462539914,
+          "mean_spearman": 0.9365654761904764,
+          "sd_spearman_obs": 0.04744755214424078,
+          "top1_retention_pct": 95.625,
+          "mean_max_pred_change": 0.3190731642523198,
+          "sparsity": {
+            "t70": 2.64,
+            "t80": 3.305,
+            "t90": 4.375,
+            "t95": 5.27
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8245445923906223,
+              "lif_auc": 0.30228490732794217,
+              "random_auc": 0.6424039080254311,
+              "srg_delta": 0.5222596850626802
+            },
+            "mean": {
+              "mif_auc": 1.1631268653811362,
+              "lif_auc": 0.3484617715722999,
+              "random_auc": 0.8433561236633634,
+              "srg_delta": 0.8146650938088362
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 65.0,
+          "XGBoost_lat_or_lon_pct": 97.0,
+          "EBM_lat_pct": 61.0,
+          "EBM_lat_or_lon_pct": 91.0
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.00826707951693486,
+          "max_mean_imp_change": 0.0042776178828347385,
+          "min_adj_imp_gap": 0.016105015063138547,
+          "per_feature_imp": {
+            "MedInc": 0.5294826104864115,
+            "HouseAge": 0.05084096117207364,
+            "AveRooms": 0.22898545812449508,
+            "AveBedrms": 0.017618415026803596,
+            "Population": 0.03372343008994214,
+            "AveOccup": 0.26962846060515017,
+            "Latitude": 0.9033975348418574,
+            "Longitude": 0.6949537194800032
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0037636620871767056,
+            "HouseAge": 0.0012736365638484873,
+            "AveRooms": 0.0019939751689851543,
+            "AveBedrms": 0.0007565671612887133,
+            "Population": 0.0010132052089776608,
+            "AveOccup": 0.001200243518943958,
+            "Latitude": 0.0042776178828347385,
+            "Longitude": 0.0030678071796461813
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.008457051663845788,
+            "HouseAge": 0.01050105112691726,
+            "AveRooms": 0.009398862414807082,
+            "AveBedrms": 0.009350432915985606,
+            "Population": 0.008906237761427937,
+            "AveOccup": 0.007088247794409604,
+            "Latitude": 0.006151616939529765,
+            "Longitude": 0.006283135518555837
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.47969004133461435,
+              "HouseAge": 0.001098763163948635,
+              "AveRooms": 0.11114477870829642,
+              "AveBedrms": -0.015535968633528352,
+              "Population": -0.013925875988817449,
+              "AveOccup": 0.07295888464045741,
+              "Latitude": -0.6800521925216616,
+              "Longitude": -0.5755193613470517
+            },
+            "joint_lat_lon": 0.5188971548791526,
+            "conditional_20bin": {
+              "Latitude": 0.20593298703614882,
+              "Longitude": 0.23192867163193565
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.009124448968001376,
+          "max_mean_imp_change": 0.0016793759096024319,
+          "min_adj_imp_gap": 0.00769126801940994,
+          "per_feature_imp": {
+            "MedInc": 0.46849593864079697,
+            "HouseAge": 0.0542411304087444,
+            "AveRooms": 0.19827727400030368,
+            "AveBedrms": 0.02165974151423191,
+            "Population": 0.04654986238933446,
+            "AveOccup": 0.27813295156843504,
+            "Latitude": 0.8236285513481799,
+            "Longitude": 0.5722518399391011
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.001361920766296179,
+            "HouseAge": 0.0009138488289779884,
+            "AveRooms": 0.0011635776156225755,
+            "AveBedrms": 0.0001726661187138127,
+            "Population": 0.0007265514303129706,
+            "AveOccup": 0.0012534449447357376,
+            "Latitude": 0.0016793759096024319,
+            "Longitude": 0.001444796010336874
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.01103668487909044,
+            "HouseAge": 0.010251296741573698,
+            "AveRooms": 0.010019393631535865,
+            "AveBedrms": 0.00956229896991849,
+            "Population": 0.010084242429116342,
+            "AveOccup": 0.007500598508978161,
+            "Latitude": 0.007040639552542101,
+            "Longitude": 0.007500437031255902
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4573229169487878,
+              "HouseAge": -0.00965271123131295,
+              "AveRooms": 0.09529573929012836,
+              "AveBedrms": -0.010033482760387846,
+              "Population": -0.0188059532581617,
+              "AveOccup": 0.06578397396693525,
+              "Latitude": -0.3296392255900269,
+              "Longitude": -0.15746728105785923
+            },
+            "joint_lat_lon": 0.5366853545540041,
+            "conditional_20bin": {
+              "Latitude": 0.20512662003755544,
+              "Longitude": 0.23218471000911212
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 51,
+      "performance": {
+        "XGBoost": {
+          "rmse": 0.45994016660756826,
+          "mae": 0.3020844287337432,
+          "r2": 0.8437346270314082
+        },
+        "EBM": {
+          "rmse": 0.478440361083802,
+          "mae": 0.3246182720219629,
+          "r2": 0.8309108677427215
+        }
+      },
+      "exact_shap": {
+        "XGBoost": {
+          "mean_max_sensitivity": 0.2467394703435096,
+          "sd_max_sensitivity": 0.13497816811202784,
+          "median_max_sensitivity": 0.2115860518395374,
+          "max_max_sensitivity": 0.7537261011485825,
+          "mean_spearman": 0.9468452380952382,
+          "sd_spearman_obs": 0.04339824025666602,
+          "top1_retention_pct": 94.675,
+          "mean_max_pred_change": 0.3295029434561729,
+          "sparsity": {
+            "t70": 2.52,
+            "t80": 3.155,
+            "t90": 4.17,
+            "t95": 5.035
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8754302413295955,
+              "lif_auc": 0.26718589569441975,
+              "random_auc": 0.6910829149954953,
+              "srg_delta": 0.6082443456351757
+            },
+            "mean": {
+              "mif_auc": 1.1740907701570542,
+              "lif_auc": 0.33338745904155076,
+              "random_auc": 0.8581757982792333,
+              "srg_delta": 0.8407033111155034
+            }
+          }
+        },
+        "EBM": {
+          "mean_max_sensitivity": 0.26510661754667586,
+          "sd_max_sensitivity": 0.12402703396296298,
+          "median_max_sensitivity": 0.23687934496828436,
+          "max_max_sensitivity": 0.6429166408651784,
+          "mean_spearman": 0.9357500000000002,
+          "sd_spearman_obs": 0.045542781639809064,
+          "top1_retention_pct": 93.325,
+          "mean_max_pred_change": 0.36246859996111747,
+          "sparsity": {
+            "t70": 2.66,
+            "t80": 3.32,
+            "t90": 4.365,
+            "t95": 5.32
+          },
+          "flipping": {
+            "median": {
+              "mif_auc": 0.8853636760114492,
+              "lif_auc": 0.29856479658203317,
+              "random_auc": 0.6810966411316512,
+              "srg_delta": 0.586798879429416
+            },
+            "mean": {
+              "mif_auc": 1.2343844478960082,
+              "lif_auc": 0.344928345634863,
+              "random_auc": 0.8762518760998915,
+              "srg_delta": 0.8894561022611451
+            }
+          }
+        },
+        "spatial_top1": {
+          "XGBoost_lat_pct": 61.0,
+          "XGBoost_lat_or_lon_pct": 93.5,
+          "EBM_lat_pct": 59.0,
+          "EBM_lat_or_lon_pct": 91.5
+        }
+      },
+      "pdp": {
+        "XGBoost": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.011993195205193468,
+          "max_mean_imp_change": 0.0041605622288171575,
+          "min_adj_imp_gap": 0.006207719751927004,
+          "per_feature_imp": {
+            "MedInc": 0.49038155615357515,
+            "HouseAge": 0.05054011244774274,
+            "AveRooms": 0.25599119230364487,
+            "AveBedrms": 0.02079076533280437,
+            "Population": 0.026998485084731374,
+            "AveOccup": 0.24728448268656264,
+            "Latitude": 0.8577904293338136,
+            "Longitude": 0.6436729037966207
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0041605622288171575,
+            "HouseAge": 0.0025220666332350086,
+            "AveRooms": 0.0015128148389937396,
+            "AveBedrms": 0.0009364734725227133,
+            "Population": 0.0007802417378233591,
+            "AveOccup": 0.002523921501032235,
+            "Latitude": 0.0024536209155147813,
+            "Longitude": 0.002171115495186221
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.01223496501619616,
+            "HouseAge": 0.01573782426516209,
+            "AveRooms": 0.01252948083281516,
+            "AveBedrms": 0.016506680042545026,
+            "Population": 0.012668358455846702,
+            "AveOccup": 0.013460524951914951,
+            "Latitude": 0.005774630123004299,
+            "Longitude": 0.007033097954063369
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4682641735820625,
+              "HouseAge": 0.008948177704341198,
+              "AveRooms": 0.11297029183103902,
+              "AveBedrms": -0.004777950298125333,
+              "Population": -0.0038915850427885257,
+              "AveOccup": 0.08731178829793218,
+              "Latitude": -0.4500119538129348,
+              "Longitude": -0.4415802652835328
+            },
+            "joint_lat_lon": 0.5429651208610207,
+            "conditional_20bin": {
+              "Latitude": 0.20118078727537347,
+              "Longitude": 0.2617092783375564
+            }
+          }
+        },
+        "EBM": {
+          "mean_spearman": 1.0,
+          "top1_retention_pct": 100.0,
+          "mean_curve_deviation": 0.009513017794303674,
+          "max_mean_imp_change": 0.0020170826426594013,
+          "min_adj_imp_gap": 0.012399689760906836,
+          "per_feature_imp": {
+            "MedInc": 0.4403137566793162,
+            "HouseAge": 0.04954623941173812,
+            "AveRooms": 0.21440569388120548,
+            "AveBedrms": 0.024271533330990393,
+            "Population": 0.03667122309189723,
+            "AveOccup": 0.2729930014783763,
+            "Latitude": 0.837021245624032,
+            "Longitude": 0.6007878743298872
+          },
+          "per_feature_imp_change": {
+            "MedInc": 0.0016008471185162327,
+            "HouseAge": 0.0016356343881304576,
+            "AveRooms": 0.0016466292352933273,
+            "AveBedrms": 0.0003811300978088435,
+            "Population": 0.0010267976386149225,
+            "AveOccup": 0.0009793506994279443,
+            "Latitude": 0.0020170826426594013,
+            "Longitude": 0.0013589745594711766
+          },
+          "per_feature_curve_dev": {
+            "MedInc": 0.009715373079789041,
+            "HouseAge": 0.009888830186085728,
+            "AveRooms": 0.0108199377042691,
+            "AveBedrms": 0.012994185455436586,
+            "Population": 0.009227690801191336,
+            "AveOccup": 0.0072930932439712656,
+            "Latitude": 0.006640342386917145,
+            "Longitude": 0.009524689496769174
+          },
+          "sparsity": {
+            "t70": 3,
+            "t80": 4,
+            "t90": 5,
+            "t95": 5
+          },
+          "upsilon": {
+            "univariate": {
+              "MedInc": 0.4393825353454518,
+              "HouseAge": 0.004887351576876364,
+              "AveRooms": 0.0964306094418621,
+              "AveBedrms": 0.0034824986854143924,
+              "Population": -0.0049591330445364346,
+              "AveOccup": 0.08852210305583386,
+              "Latitude": -0.35812524125484435,
+              "Longitude": -0.18053519364592052
+            },
+            "joint_lat_lon": 0.5526876983248403,
+            "conditional_20bin": {
+              "Latitude": 0.20742427121304463,
+              "Longitude": 0.2638289451446063
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -61,3 +61,8 @@ htmlcov/
 ._*
 Thumbs.db
 Desktop.ini
+
+# Datasets (regenerate or download; see README)
+california_housing.csv
+hour.csv
+day.csv

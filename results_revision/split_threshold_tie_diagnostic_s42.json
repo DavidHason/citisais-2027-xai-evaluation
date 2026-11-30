@@ -1,0 +1,60 @@
+{
+ "bike_hist": {
+  "pct_rows_changed_by_any_single_feature_nudge": 100.0,
+  "per_feature_pct": {
+   "season": 74.71231300345225,
+   "yr": 50.46029919447641,
+   "mnth": 91.57077100115075,
+   "hr": 93.35443037974683,
+   "holiday": 2.905638665132336,
+   "weekday": 86.47871116225546,
+   "workingday": 69.53394706559264,
+   "weathersit": 33.860759493670884,
+   "temp": 96.08745684695052,
+   "hum": 88.78020713463751,
+   "windspeed": 86.65132336018412
+  }
+ },
+ "bike_exact": {
+  "pct_rows_changed_by_any_single_feature_nudge": 1.467203682393556,
+  "per_feature_pct": {
+   "season": 0.11507479861910241,
+   "yr": 0.0,
+   "mnth": 0.0,
+   "hr": 0.46029919447640966,
+   "holiday": 0.0,
+   "weekday": 0.08630609896432681,
+   "workingday": 0.0,
+   "weathersit": 0.0,
+   "temp": 0.08630609896432681,
+   "hum": 0.5178365937859608,
+   "windspeed": 0.2589182968929804
+  }
+ },
+ "california_hist": {
+  "pct_rows_changed_by_any_single_feature_nudge": 95.32461240310077,
+  "per_feature_pct": {
+   "MedInc": 5.717054263565891,
+   "HouseAge": 77.30135658914729,
+   "AveRooms": 4.0939922480620154,
+   "AveBedrms": 35.02906976744186,
+   "Population": 2.422480620155039,
+   "AveOccup": 6.371124031007752,
+   "Latitude": 46.172480620155035,
+   "Longitude": 38.63856589147287
+  }
+ },
+ "california_exact": {
+  "pct_rows_changed_by_any_single_feature_nudge": 52.22868217054264,
+  "per_feature_pct": {
+   "MedInc": 8.212209302325581,
+   "HouseAge": 0.5329457364341085,
+   "AveRooms": 8.309108527131782,
+   "AveBedrms": 36.28875968992248,
+   "Population": 0.31492248062015504,
+   "AveOccup": 8.672480620155039,
+   "Latitude": 0.750968992248062,
+   "Longitude": 0.5329457364341085
+  }
+ }
+}

@@ -1,0 +1,221 @@
+{
+  "search_space": {
+    "learning_rate": [
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "max_leaves": [
+      3,
+      5,
+      7
+    ],
+    "min_samples_leaf": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "max_rounds": [
+      150,
+      500,
+      1000
+    ],
+    "interactions": [
+      10,
+      15
+    ]
+  },
+  "n_configs": 15,
+  "n_folds": 5,
+  "n_fits": 75,
+  "original_config": {
+    "learning_rate": 0.05,
+    "max_leaves": 5,
+    "min_samples_leaf": 2,
+    "max_rounds": 150,
+    "interactions": 10
+  },
+  "original_cv_rmse_mean": 0.49792752613827673,
+  "trials": [
+    {
+      "config": {
+        "min_samples_leaf": 5,
+        "max_rounds": 500,
+        "max_leaves": 7,
+        "learning_rate": 0.1,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.4781880428138705,
+      "cv_rmse_sd": 0.009883614585950875
+    },
+    {
+      "config": {
+        "min_samples_leaf": 20,
+        "max_rounds": 1000,
+        "max_leaves": 7,
+        "learning_rate": 0.02,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.4822232249327417,
+      "cv_rmse_sd": 0.01274350016871404
+    },
+    {
+      "config": {
+        "min_samples_leaf": 2,
+        "max_rounds": 500,
+        "max_leaves": 5,
+        "learning_rate": 0.05,
+        "interactions": 10
+      },
+      "cv_rmse_mean": 0.48164839434528045,
+      "cv_rmse_sd": 0.012461110422723024
+    },
+    {
+      "config": {
+        "min_samples_leaf": 2,
+        "max_rounds": 150,
+        "max_leaves": 5,
+        "learning_rate": 0.02,
+        "interactions": 10
+      },
+      "cv_rmse_mean": 0.5203129612302054,
+      "cv_rmse_sd": 0.012393457550887721
+    },
+    {
+      "config": {
+        "min_samples_leaf": 10,
+        "max_rounds": 1000,
+        "max_leaves": 7,
+        "learning_rate": 0.02,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.48245986678839226,
+      "cv_rmse_sd": 0.012890367965664203
+    },
+    {
+      "config": {
+        "min_samples_leaf": 5,
+        "max_rounds": 150,
+        "max_leaves": 5,
+        "learning_rate": 0.05,
+        "interactions": 10
+      },
+      "cv_rmse_mean": 0.49776851745953243,
+      "cv_rmse_sd": 0.014009826805906
+    },
+    {
+      "config": {
+        "min_samples_leaf": 2,
+        "max_rounds": 150,
+        "max_leaves": 3,
+        "learning_rate": 0.02,
+        "interactions": 10
+      },
+      "cv_rmse_mean": 0.5456628122952506,
+      "cv_rmse_sd": 0.015034811916856766
+    },
+    {
+      "config": {
+        "min_samples_leaf": 20,
+        "max_rounds": 150,
+        "max_leaves": 7,
+        "learning_rate": 0.05,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.4843757203655966,
+      "cv_rmse_sd": 0.013671667741883928
+    },
+    {
+      "config": {
+        "min_samples_leaf": 2,
+        "max_rounds": 1000,
+        "max_leaves": 5,
+        "learning_rate": 0.03,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.47834836094842037,
+      "cv_rmse_sd": 0.012676469232970241
+    },
+    {
+      "config": {
+        "min_samples_leaf": 20,
+        "max_rounds": 500,
+        "max_leaves": 3,
+        "learning_rate": 0.02,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.48491682599918445,
+      "cv_rmse_sd": 0.01381404299557693
+    },
+    {
+      "config": {
+        "min_samples_leaf": 20,
+        "max_rounds": 150,
+        "max_leaves": 7,
+        "learning_rate": 0.01,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.5188895519327896,
+      "cv_rmse_sd": 0.013961898766698368
+    },
+    {
+      "config": {
+        "min_samples_leaf": 10,
+        "max_rounds": 150,
+        "max_leaves": 7,
+        "learning_rate": 0.02,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.49785533996903164,
+      "cv_rmse_sd": 0.012508478051160038
+    },
+    {
+      "config": {
+        "min_samples_leaf": 2,
+        "max_rounds": 500,
+        "max_leaves": 5,
+        "learning_rate": 0.02,
+        "interactions": 10
+      },
+      "cv_rmse_mean": 0.49334237503348055,
+      "cv_rmse_sd": 0.014362741207935242
+    },
+    {
+      "config": {
+        "min_samples_leaf": 20,
+        "max_rounds": 150,
+        "max_leaves": 3,
+        "learning_rate": 0.01,
+        "interactions": 15
+      },
+      "cv_rmse_mean": 0.5543117651057208,
+      "cv_rmse_sd": 0.015276295183523735
+    },
+    {
+      "config": {
+        "min_samples_leaf": 5,
+        "max_rounds": 150,
+        "max_leaves": 7,
+        "learning_rate": 0.01,
+        "interactions": 10
+      },
+      "cv_rmse_mean": 0.5354720821696652,
+      "cv_rmse_sd": 0.013892547896889762
+    }
+  ],
+  "best": {
+    "config": {
+      "min_samples_leaf": 5,
+      "max_rounds": 500,
+      "max_leaves": 7,
+      "learning_rate": 0.1,
+      "interactions": 15
+    },
+    "cv_rmse_mean": 0.4781880428138705,
+    "cv_rmse_sd": 0.009883614585950875
+  },
+  "elapsed_s": 2721.807098727
+}

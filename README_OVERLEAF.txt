@@ -1,7 +1,11 @@
-CITISAIS 2027 Overleaf Package (Revised Combined Version)
-=========================================================
-1. In Overleaf, click "New Project" -> "Upload Project" and upload this ZIP file.
-2. Verify Menu -> Compiler is set to "pdfLaTeX" and Main document is "main.tex".
-3. Click "Recompile". Overleaf will run pdfLaTeX + BibTeX (IEEEtran.bst) automatically.
-4. Expected output: 6 pages, US Letter (612 x 792 pts), 4 tables, 4 figures, 26 verified references.
-5. Before submission: replace author placeholders ([Student Author], [Co-Author TBC], emails) in main.tex.
+CITISAIS 2027 - Accuracy Is Not Explanation Quality (revised, November 2026)
+
+1. Overleaf: New Project -> Upload Project -> select this zip.
+2. Menu -> Compiler: pdfLaTeX; Main document: main.tex. Recompile (BibTeX runs automatically).
+3. Review mode: line "\blindtrue" in main.tex builds the double-blind version (anonymous
+   authors, anonymised repository link). Change it to "\blindfalse" for camera-ready
+   (named authors + https://github.com/DavidHason/citisais-2027-xai-evaluation) and add
+   the co-authors in the marked author block.
+4. Blind version: 6 pages, US Letter. Before submitting, create the anonymised mirror at
+   https://anonymous.4open.science (ID: citisais-2027-xai-evaluation) or edit \repolink.
+5. figures/fig1_pipeline.png is not used in this version (removed for space) but kept for reference.

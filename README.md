@@ -29,6 +29,36 @@ Business Information Systems (BIS) increasingly pair machine learning regression
 
 ---
 
+## November 2026 Revision: Second Dataset, Controls, and Disparity Audit
+
+The revised manuscript (`main.tex`, compiled PDF `Accuracy_Is_Not_Explanation_Quality_revised_blind.pdf`) adds the following. Full change log: [`CHANGES_REVISION_2026-11.md`](CHANGES_REVISION_2026-11.md).
+
+| Addition | Key result | Script → output |
+| :--- | :--- | :--- |
+| **Second dataset: UCI Bike Sharing** (hourly, $N = 17{,}379$, 11 non-spatial predictors; same hyperparameters; 10 refits; noise 1/5/10% SD) | EBM less sensitive and more rank-stable than XGBoost in 10/10 refits at every radius; XGBoost more accurate ($R^2$ 0.947 vs 0.900); XGBoost's sparsity advantage does not replicate; no materially negative PDP $\Upsilon$ without spatial dependence | `run_bike_sharing_analysis.py` → `results_revision/bike_sharing_10refits_midpoint.json` |
+| **Split-threshold tie control** | XGBoost's default histogram thresholds sit on observed values: a ±0.001 nudge changed 100% of Bike test predictions (1.5% with midpoint thresholds) and inflated SENS$_{\max}$ 91×; on California only 0.209 → 0.202 | `scripts_revision/split_threshold_tie_diagnostic.py`, `scripts_revision/ca_s42_midpoint_threshold_control.py` |
+| **Equal-budget EBM tuning** (15 configs × 5 folds = 75 fits) | Higher-capacity EBM halves the accuracy gap ($R^2$ 0.834 vs 0.849) but becomes **more** sensitive (+0.019 [+0.014, +0.024]) and **less** rank-stable (−0.013 [−0.016, −0.010]) than XGBoost in 10/10 refits; ablation attributes most of this to boosting intensity (lr × rounds) | `run_ca_revision_controls.py tune / refits --ebm tuned`, `run_ebm_capacity_ablation.py` |
+| **Spatial-proxy disparity audit** (California; location as proxy) | Observed north/south favourable-outcome ratio 0.797; predictions 0.778 (XGB) / 0.782 (EBM); errors balanced; removing coordinates raises the ratio to ~0.83 but creates a ~US$10k north–south residual gap | `run_ca_revision_controls.py fairness` → `results_revision/ca_spatial_proxy_disparity_audit.json` |
+
+### Reproducing the revision experiments
+
+```bash
+# Data: California Housing as in step 1 below; Bike Sharing hour.csv from
+# https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset (doi:10.24432/C5W894)
+python3 run_bike_sharing_analysis.py --data hour.csv --seeds 42-51 --out results_revision/bike_sharing_10refits_midpoint.json
+python3 run_bike_sharing_analysis.py --data hour.csv --seeds 42 --radii 0.01 --xgb-tree-method hist --out results_revision/bike_sharing_s42_histogram_thresholds.json
+python3 run_ca_revision_controls.py tune     --data california_housing.csv --out ebm_tuning_75fits.json
+python3 run_ca_revision_controls.py refits   --data california_housing.csv --ebm tuned --tuning ebm_tuning_75fits.json
+python3 run_ca_revision_controls.py fairness --data california_housing.csv
+python3 run_ebm_capacity_ablation.py --ca california_housing.csv --bike hour.csv --tuning ebm_tuning_75fits.json
+python3 scripts_revision/split_threshold_tie_diagnostic.py
+python3 scripts_revision/ca_s42_midpoint_threshold_control.py
+```
+
+Compute note: on a 2-core machine the Bike refits take ~4 min each, the 75-fit EBM search ~45 min, and each equal-budget California refit ~3 min.
+
+---
+
 ## Summary of Key Empirical Results
 
 ### Primary Split ($s = 42$) Estimator Audit
@@ -73,6 +103,13 @@ citisais-2027-xai-evaluation/
 ├── README.md                                                                # Project documentation & reproduction guide
 ├── requirements.txt                                                         # Pinned Python dependencies
 ├── .gitignore                                                               # Ignore rules for Python, LaTeX build files, and caches
+├── run_bike_sharing_analysis.py                                             # Revision: Bike Sharing replication (10 refits, multi-radius)
+├── run_ca_revision_controls.py                                              # Revision: equal-budget EBM tuning/refits and disparity audit
+├── run_ebm_capacity_ablation.py                                             # Revision: EBM capacity ablation (s = 42)
+├── scripts_revision/                                                        # Revision: split-threshold diagnostics
+├── results_revision/                                                        # Revision: all new result JSONs
+├── CHANGES_REVISION_2026-11.md                                              # Revision change log and author decisions
+├── Accuracy_Is_Not_Explanation_Quality_revised_blind.pdf                    # Revised 6-page blind-review PDF
 ├── run_extended_analysis.py                                                 # 10-refit exact SHAP, noise audit, spatial PDP, and timing pipeline
 ├── generate_figures.py                                                      # Generates 300-dpi IEEE single-column figures from results.json
 ├── build_paper.py                                                           # Programmatically builds paper.docx and paper.tex from results.json
@@ -168,7 +205,7 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-**Overleaf:** Upload `citisais2027_overleaf_revised.zip` via *New Project → Upload Project*, ensure compiler is set to `pdfLaTeX` and main document is `main.tex`, and recompile. Remember to replace the author placeholders (`[Student Author]`, `[Co-Author TBC]`, and emails) in `main.tex` prior to camera-ready submission.
+**Overleaf:** Upload `citisais2027_overleaf_revised.zip` via *New Project → Upload Project*, ensure compiler is set to `pdfLaTeX` and main document is `main.tex`, and recompile. `main.tex` has a review-mode switch: `\blindtrue` (default) builds the anonymous double-blind version with an anonymised repository link; set `\blindfalse` for camera-ready (named authors, GitHub link) and add co-authors in the marked author block.
 
 ---
 
